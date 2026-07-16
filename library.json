@@ -27,7 +27,7 @@
       ],
       "link": "https://www.biorxiv.org/content/10.64898/2026.06.12.731903v1",
       "youtube": null,
-      "published": true
+      "published": false
     },
     {
       "id": -4,
@@ -82,6 +82,7 @@
       ],
       "link": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1868854/",
       "youtube": null,
+      "notebook": "https://notebooklm.google.com/notebook/e0e548d0-323f-497f-988d-5f1b51880c20",
       "published": true
     },
     {
@@ -108,7 +109,7 @@
     {
       "id": -1,
       "title": "Remodelling of the gut virome after long-term fasting",
-      "year": 2025,
+      "year": 2026,
       "topics": [
         "gut microbiome",
         "virome"
@@ -129,9 +130,9 @@
         "Part of this reorganisation persisted for up to three months after fasting.",
         "Clinical implications remain uncertain, as these observations sit at the frontier of current microbiome and virome research. What is clear, however, is that long-term fasting triggers a coordinated, structured, and largely reversible reorganisation of both bacterial and viral communities. By inducing a strong yet controlled ecological perturbation, fasting emerges as a powerful human model to study microbial resilience, phage\u2013host coupling, and cross-domain interactions, offering rare insight into the ecological rules governing the gut microbiome in vivo."
       ],
-      "link": "https://www.medrxiv.org/content/10.1101/2025.12.19.25342476v1",
+      "link": "https://www.nature.com/articles/s41522-026-01069-6",
       "youtube": null,
-      "published": false
+      "published": true
     },
     {
       "id": 0,

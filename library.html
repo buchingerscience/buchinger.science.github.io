@@ -11,6 +11,19 @@
        You can move these rules into style.css later if you prefer. -->
   <style>
     /* ── Library page — light theme aligned with style.css design tokens ── */
+
+    /* Compact hero — the header image is decorative, so keep it slim
+       and let the study cards take priority. */
+    .hero {
+      height: auto;
+      min-height: 0;
+      padding: 90px 52px 40px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 40px); }
+    @media (max-width: 700px) {
+      .hero { padding: 80px 24px 32px; }
+    }
+
     .library-wrap { max-width: 1100px; margin: 0 auto; padding: 34px 18px 56px; }
 
     .library-head {
@@ -241,6 +254,16 @@
       display: inline-block;
       flex-shrink: 0;
     }
+
+    .nb-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #7a5cff;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .media-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
     .study-title {
       margin: 10px 0 0;
@@ -500,13 +523,17 @@
               ? `<a class="btn-mini" href="${esc(s.youtube)}" target="_blank" rel="noopener" title="Watch the short video for this study"><span class="yt-dot"></span>Video</a>`
               : "";
 
+            const nbBtn = s.notebook
+              ? `<a class="btn-mini" href="${esc(s.notebook)}" target="_blank" rel="noopener" title="Explore this study in an interactive NotebookLM notebook"><span class="nb-dot"></span>Notebook</a>`
+              : "";
+
             card.innerHTML = `
               <div class="study-top">
                 <div class="badge-row">
                   ${statusBtn}
                   <span class="badge">${s.year || "—"}</span>
                 </div>
-                ${ytBtn}
+                <div class="media-btns">${ytBtn}${nbBtn}</div>
               </div>
 
               <h3 class="study-title">${esc(s.title)}</h3>

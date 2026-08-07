@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The guest journey — what the science says at each stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1E3A31;
+  --pine-deep:#132621;
+  --moss:#7B9585;
+  --moss-pale:#DCE4DC;
+  --mineral:#EFF2ED;
+  --paper:#FFFFFF;
+  --ink:#15201C;
+  --ink-soft:#4A5A53;
+  --ochre:#A67C2E;
+  --ochre-pale:#F4EBDB;
+  --rule:#D9E0D8;
+  --radius:3px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--mineral);color:var(--ink);
+  font-family:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--pine);color:#EDF1EC;padding:30px 0 26px}
+.brandline{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--moss);margin-bottom:14px;
+}
+.masthead h1{
+  font-family:"Newsreader",Georgia,serif;font-weight:300;
+  font-size:clamp(27px,4.2vw,40px);line-height:1.1;letter-spacing:-.015em;
+  margin:0 0 10px;max-width:22ch;
+}
+.masthead h1 em{font-style:italic;color:#C8D6C7}
+.masthead p{margin:0;max-width:60ch;color:#B9C8B9;font-size:14.5px}
+
+/* ---------- journey arrows ---------- */
+.journey{background:var(--pine);padding:8px 0 0}
+.rail{display:flex;gap:3px}
+.stage{
+  position:relative;flex:1;min-width:0;
+  border:0;cursor:pointer;text-align:left;
+  padding:16px 34px 16px 30px;
+  background:#26473C;color:#A9BCAC;
+  font-family:inherit;
+  clip-path:polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
+  transition:background .18s,color .18s;
+}
+.stage:first-child{clip-path:polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%)}
+.stage:last-child{clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 22px 50%)}
+.stage:hover{background:#2E5348;color:#D3E0D3}
+.stage[aria-selected="true"]{background:var(--mineral);color:var(--pine-deep)}
+.stage .step{
+  display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-bottom:5px;
+}
+.stage .name{
+  display:block;font-family:"Newsreader",Georgia,serif;
+  font-size:19px;font-weight:400;line-height:1.2;
+}
+.stage .sub{display:block;font-size:12.5px;opacity:.75;margin-top:3px}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(239,242,237,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+  padding:12px 0;
+}
+.toolrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.searchbox{position:relative;flex:1 1 280px;min-width:0}
+.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-soft);fill:none;stroke-width:1.6}
+#q{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--rule);background:var(--paper);border-radius:var(--radius);font-family:inherit;font-size:15px;color:var(--ink)}
+#q::placeholder{color:#93A29B}
+.kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:"IBM Plex Mono",monospace;font-size:11px;color:#93A29B;border:1px solid var(--rule);border-radius:3px;padding:1px 5px;background:var(--mineral)}
+.hint{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--moss)}
+.btn{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft);border-radius:var(--radius);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--moss);color:var(--pine)}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:38px;padding:26px 0 80px;align-items:start}
+
+.stagenote{
+  font-size:14px;color:var(--ink-soft);margin:0 0 20px;max-width:52ch;
+  padding-left:13px;border-left:2px solid var(--moss-pale);
+}
+.themehead{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--moss);
+  margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+.themehead:first-of-type{margin-top:0}
+
+.qbtn{
+  display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+  padding:11px 13px;margin-bottom:4px;
+  background:var(--paper);border:1px solid var(--rule);
+  border-left:2px solid transparent;border-radius:var(--radius);
+  cursor:pointer;
+  font-family:"Newsreader",Georgia,serif;font-size:16.5px;line-height:1.32;
+  color:var(--pine-deep);
+  transition:border-left-color .14s,background .14s,transform .14s;
+}
+.qbtn:hover{background:#FAFBFA;border-left-color:var(--moss)}
+.qbtn.flagged{border-left-color:var(--ochre-pale)}
+.qbtn.flagged:hover{border-left-color:var(--ochre)}
+.qbtn.active{background:var(--pine);border-color:var(--pine);border-left-color:var(--ochre);color:#EDF1EC}
+.qbtn.active .dot{background:#EDF1EC}
+.dot{flex:none;width:5px;height:5px;border-radius:50%;background:var(--moss-pale);margin-top:8px}
+.qbtn.flagged .dot{background:var(--ochre)}
+
+/* ---------- answer pane ---------- */
+.pane{
+  position:sticky;top:78px;
+  background:var(--paper);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:26px 28px;min-height:340px;
+}
+.pane.pinned{border-color:var(--moss);box-shadow:0 1px 0 var(--moss-pale)}
+.pane-lab{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--moss);margin-bottom:14px;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.pane h3{
+  font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:24px;
+  line-height:1.24;letter-spacing:-.01em;margin:0 0 16px;color:var(--pine-deep);
+}
+.pane p{margin:0 0 12px;font-size:15.5px;line-height:1.64;color:var(--ink-soft)}
+.pane p:last-of-type{margin-bottom:0}
+.flagnote{
+  display:flex;gap:9px;align-items:flex-start;background:var(--ochre-pale);
+  border-radius:var(--radius);padding:11px 13px;margin:0 0 15px;
+  font-size:13.5px;line-height:1.5;color:#6B5017;
+}
+.flagnote b{font-weight:600}
+.pane-tools{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);display:flex;gap:8px;flex-wrap:wrap}
+.copy{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);border-radius:var(--radius);cursor:pointer}
+.copy:hover{border-color:var(--moss);color:var(--pine)}
+.copy.done{background:var(--pine);border-color:var(--pine);color:#EDF1EC}
+.pinstate{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+
+.resting{color:#93A29B;font-size:14.5px;line-height:1.6;max-width:36ch}
+.resting strong{display:block;font-family:"Newsreader",serif;font-weight:400;font-size:20px;color:var(--pine-deep);margin-bottom:9px}
+
+.inline-answer{display:none}
+mark{background:#F6E9C8;color:inherit;padding:0 1px;border-radius:2px}
+.empty{padding:50px 4px;color:var(--ink-soft);font-size:14.5px}
+.empty strong{display:block;font-family:"Newsreader",serif;font-weight:400;font-size:20px;color:var(--pine-deep);margin-bottom:7px}
+
+footer{border-top:1px solid var(--rule);padding:24px 0 56px;font-size:12.5px;color:var(--ink-soft)}
+footer p{margin:0 0 7px;max-width:70ch}
+footer .lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--moss);margin-bottom:9px}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .cols{grid-template-columns:1fr;gap:0}
+  .pane{display:none}
+  .qbtn{margin-bottom:0;border-radius:var(--radius) var(--radius) 0 0}
+  .qbtn.open{background:var(--pine);border-color:var(--pine);color:#EDF1EC}
+  .qbtn.open .dot{background:#EDF1EC}
+  .inline-answer{
+    display:none;background:var(--paper);border:1px solid var(--rule);border-top:0;
+    border-radius:0 0 var(--radius) var(--radius);padding:2px 15px 16px;margin-bottom:5px;
+  }
+  .inline-answer.open{display:block}
+  .inline-answer p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+  .rail{flex-direction:column;gap:2px}
+  .stage,.stage:first-child,.stage:last-child{clip-path:none;padding:13px 18px;border-radius:var(--radius)}
+  .stage .name{font-size:17px}
+  .kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .toolbar,.pane,.journey{display:none}
+  body{background:#fff}
+  .masthead{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 14px}
+  .masthead h1,.masthead p,.brandline{color:#000}
+  .cols{grid-template-columns:1fr;padding:0}
+  .qbtn{background:#fff;border:0;border-bottom:1px solid #ccc;padding:8px 0 2px;font-size:12pt;break-inside:avoid}
+  .inline-answer{display:block!important;border:0;padding:0 0 10px}
+  .inline-answer p{font-size:10.5pt;margin:5px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">Buchinger Wilhelmi &nbsp;·&nbsp; Internal reference &nbsp;·&nbsp; Reservations &amp; Marketing</div>
+    <h1>What the science says, <em>at each stage of the guest’s journey</em></h1>
+    <p>Forty-two questions guests ask, placed where they usually ask them. Pick a stage, run your eye down the list, hover a question to read the answer.</p>
+  </div>
+</header>
+
+<nav class="journey" aria-label="Guest journey stages">
+  <div class="wrap">
+    <div class="rail" id="rail" role="tablist"></div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="wrap toolrow">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="Search all stages — “muscle”, “diabetes”, “regain”, “cravings”…" autocomplete="off">
+      <span class="kbd">/</span>
+    </div>
+    <span class="hint" id="hint">Hover to read · click to pin</span>
+    <button class="btn" id="print">Print stage</button>
+  </div>
+</div>
+
+<div class="wrap cols">
+  <div>
+    <p class="stagenote" id="stagenote"></p>
+    <div id="list"></div>
+  </div>
+  <aside class="pane" id="pane" aria-live="polite">
+    <div class="resting">
+      <strong>Nothing selected</strong>
+      Move the mouse over any question on the left and its answer appears here. Click to pin it while you copy or read aloud.
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="lab">About this page</div>
+    <p>Answers taken verbatim from <b>Cheat_sheet_V2.docx</b>. Stage placement is editorial — a question can be asked at any point, and search covers all three stages at once.</p>
+    <p>These answers describe findings from our clinical studies and are written for conversations with prospective guests. Anything touching a guest’s diagnosis, medication or fitness to fast belongs with the medical team.</p>
+  </div>
+</footer>
+
+<script id="qa-data" type="application/json">[
+ {
+  "topic": "Ketosis",
+  "q": "How long do I need to get into ketosis?",
+  "a": [
+   "Ketone production generally begins around day two and becomes well established after four to five days. In our clinical study, more than 95% of the 1,610 participants had detectable ketones in their urine from day 4 onwards."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q00"
+ },
+ {
+  "topic": "Ketosis",
+  "q": "Do I get into ketosis even if I take juices and honey?",
+  "a": [
+   "Our scientific study on 1600 patients showed that the supplements we give our patients modulated but not suppressed ketosis. More ketones do not necessarily mean a better results. Ketosis can be modulated by physical activity or juice intake, and benefits are preserved even if ketosis appear low.",
+   "On the contrary, juice and honey reduce metabolic stress and improve tolerability of our programme. Our scientific studies show that moderate caloric supplementation (approximately 200 kcal/day, as in our full Buchinger regimen) delivers the complete weight-loss and blood-pressure benefit of water fasting while substantially reducing the fasting-induced metabolic stress which can affect your well-being."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q01"
+ },
+ {
+  "topic": "Ketosis",
+  "q": "Is fasting ketosis dangerous? My parents are diabetic and I heard ketosis is dangerous",
+  "a": [
+   "Fasting ketosis is very different from diabetic ketoacidosis. In our study, ketone concentrations increased progressively without reaching pathological levels. Fasting ketosis is controlled by your body, and it has benefits. By contrast, diabetic ketosis is uncontrolled and dangerous."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q02"
+ },
+ {
+  "topic": "Ketosis",
+  "q": "Do men and women enter ketosis differently?",
+  "a": [
+   "On average in our patients, men develop higher ketosis because they tend to have higher body weight and thus burn more fat compared to women. However our clinical study GENESIS which used MRI to explore the human body showed that, at equal fat mass, women burn fat more efficiently than men and they tend to have a better activation of their mitochondria during fasting."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q03"
+ },
+ {
+  "topic": "Ketosis",
+  "q": "Does age make it more difficult to enter ketosis?",
+  "a": [
+   "Older adults entered ketosis during fasting and returned out of ketosis during food reintroduction, just as younger participants did. Their urinary ketone concentrations were somewhat lower, but the capacity to make the metabolic switch was clearly preserved."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q04"
+ },
+ {
+  "topic": "Hunger",
+  "q": "Will I be hungry during fasting?",
+  "a": [
+   "A proportion of 93% reported no hunger at the end of their fasting experience in our large study of 1422 people. Hunger often decreases after the first two or three days rather than becoming progressively stronger. Experiences vary between individuals. If hunger persist, our doctors can recommend natural remedies"
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q05"
+ },
+ {
+  "topic": "Weight loss",
+  "q": "How much weight will I lose?",
+  "a": [
+   "In our recent study, 95% of people lost at least 5% of body weight in 12 days of fasting. This is the optimal duration for most people to achieve clinically significant weight loss. Our weight loss estimator can give you an idea of what an average person of your age and body weight can expect."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q06"
+ },
+ {
+  "topic": "Weight loss",
+  "q": "I have lost less weight than expected",
+  "a": [
+   "Weight loss provides a scientific understanding of the effects of our treatments in studies on large groups of patients. For an individual, we do not recommend to solely focus on body weight which can have daily fluctuation unrelated to fat mass (it can be hydration changes). Waist circumference is another measurement which helps you understand fat loss."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q07"
+ },
+ {
+  "topic": "Weight loss",
+  "q": "Will I regain weight?",
+  "a": [
+   "A small increase in weight during refeeding is normal because glycogen and its associated water are restored. It does not mean that the lost fat has immediately returned. Our MRI study shows that even if body weight tends to be regained after 4 months body composition is improved as marked by a persistent elimination of dangerous visceral fat."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q08"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "What is the difference between 10 versus 14 days",
+  "a": [
+   "Some effects occur early, while others continue to develop. Glucose improves early, blood-pressure effects appear to level off around two weeks, and lipid remodelling may continue for longer. We should not necessarily consider that 14 days is always significantly better than 10 days. It depends on the person’s health at admission and patients should always discuss expectations with their doctors."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q09"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "Will I benefit from fasting even I have no weight to lose",
+  "a": [
+   "People with elevated glucose, blood pressure or blood lipids respond strongly, even when they do not have obesity. Metabolic status can be more informative than BMI alone. You can have a high BMI because you are muscular."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q10"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "Will I benefit from fasting even I have no health problems",
+  "a": [
+   "Our scientific studies show that markers of longevity (health optimisation for healthy persons) are positively influenced by fasting. An example is IGF-1 which is decreased by fasting. People with lower IGF-1 levels tend to develop less cancers. Another example is autophagy which is activated by fasting leading to regeneration of your cells even if you have no health problems."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q11"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "How often can fasting be repeated?",
+  "a": [
+   "Long-term fasting can be done several times a year. Frequent repetitions can be a very effective way to manage serious metabolic conditions like type 2 diabetes or rheumatoid arthritis. Repeat fasting should be considered according to the person’s clinical goals, previous response and medical assessment."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q12"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "How long should I fast?",
+  "a": [
+   "The minimum is 7 days, but this is not always the optimum. Longer fasting generally produces greater short-term reductions in body weight, waist circumference, blood pressure and blood lipids. However, longer is not automatically better for every person depending on your physical condition. Your doctor will personalise the programme (duration of fasting and food reintroduction periods) to help you achieve the best results."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q13"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "Can I fast as a woman? I have read on the internet that it is dangerous",
+  "a": [
+   "Women can fast safely without adverse impacts on their reproductive health. On the contrary, fasting is a very effective way to manage many conditions affecting women’s health such as premenstrual syndrome or menopause symptoms.",
+   "It can be easier to start fasting in the first part of the cycle but fasting can be practiced comfortably at any period of a women’s cycle or reproductive life."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q14"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "Does fasting become easier when you have done it before?",
+  "a": [
+   "According to our records, yes. Previous fasting experience was one of the clearest predictors of better tolerability. Repeat fasters had less symptoms and less hunger. Repeat fasters had around 48% lower odds of reporting food cravings than first-time fasters."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q15"
+ },
+ {
+  "topic": "Should I fast?",
+  "q": "Am I too old to fast?",
+  "a": [
+   "Age alone does not appear to be a barrier to medically supervised long-term fasting. In our study of 1,422 participants, 351 were aged 65 years or older. Older adults did not report more fasting-related symptoms than younger participants."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q16"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can I cure my cancer with fasting?",
+  "a": [
+   "Fasting is not an indication for cancer. However, we observe that fasting could help patients recover after they successfully manage their cancer with a conventional treatment."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q17"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "I have a surgery planned, is it fine?",
+  "a": [
+   "Fasting a few weeks before a surgery can be a very effective treatment to prepare the body. It should be a case by case choice together with your doctor. We have performed a clinical study with the Berlin hospital Charité where patients who fasted before a hip surgery were better prepared, felt better and had less pain following surgery than the control group who did not fast."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q18"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can I manage my high blood pressure?",
+  "a": [
+   "People with hypertension generally experience larger reductions than people whose blood pressure is already normal. Medication will require adjustment by the medical team. Ultimately, many patients manage to reduce their intake of blood pressure medications in the long term. In our large study, around 80% of patients could reduce or stop their antihypertensive medication with fasting."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q19"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "What if my blood pressure is already low?",
+  "a": [
+   "That does not automatically exclude fasting, but dizziness and orthostatic hypotension require attention. Hydration, salt intake, medication and the intensity of physical activity will be individually adapted to your situation."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q20"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can I fast if I have gout?",
+  "a": [
+   "A history of gout does not exclude fasting. It will be discussed with the physician treating you in order to take actions to protect your health."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q21"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can I fast if I have type 2 diabetes?",
+  "a": [
+   "Often yes, and people with insulin resistance or type 2 diabetes may experience important improvements in glucose regulation. In our clinical study fastforward, more than half of the participants who arrived with prediabetes at the clinic were not prediabetic anymore up to three months after fasting.",
+   "But fasting changes glucose very rapidly, so insulin, sulfonylureas and other glucose-lowering medications may need adjustment or temporary interruption. This is exactly why prolonged fasting in diabetes should be medically supervised rather than attempted independently."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q22"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can I fast if I have type 1 diabetes?",
+  "a": [
+   "Long-term fasting in type 1 diabetes carries substantially greater risks of hypoglycaemia and ketoacidosis and should not be presented as a standard therapeutic indication. This is fundamentally different from type 2 diabetes."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q23"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can I manage my cholesterol levels?",
+  "a": [
+   "Cholesterol may remain stable or occasionally rise during the first days as fat is mobilised. This can be the case up to 7 days. This is not pathological. It simply reflects the redistribution of fat in the body to help using it as a source of energy. LDL generally decreases during longer fasting. After approximately 14 days, we observed a particularly pronounced reduction in small dense LDL particles, which are considered more atherogenic. Our clinical studies show that improvement in lipid profiles are persistent. One month after fasting, the clearance of cholesterol from arteries is increased. This is translating into cardiovascular protection."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q24"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can fasting help rheumatoid arthritis?",
+  "a": [
+   "Rheumatoid arthritis is one of the better studied inflammatory indications. Many clinical trials and show rapid improvements during fasting."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q25"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "What about fibromyalgia?",
+  "a": [
+   "Fasting has benefits against fibromyalgia. In an observational study of 176 patients (not in our clinical centre but with our Buchinger method), prolonged fasting incorporated was associated with improvements in pain, quality of life and disease impact."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q26"
+ },
+ {
+  "topic": "Diseases and indications",
+  "q": "Can fasting treat Parkinson's disease?",
+  "a": [
+   "Patients with early stages of Parkinson’s disease often report improvements, less pain and an increased mobility. A first clinical study (not in our centre, but with our Buchinger method) found significant and sustained improvements in motor and non-motor Parkinson’s symptoms after one week of prolonged fasting. Importantly, this was followed by 12 months of healthy eating together with intermittent fasting. Fasting in the case of Parkinson's disease can be effective but it should not replace other lifestyle or pharmacological interventions. Importantly, this is always individualised and discussed with a physician because some patients with Parkinson's disease have additional issues which prevent them from fasting."
+  ],
+  "flag": true,
+  "stage": "before",
+  "id": "q27"
+ },
+ {
+  "topic": "Side effects",
+  "q": "Will I lose muscles?",
+  "a": [
+   "Our scientific studies showed muscles are preserved during fasting.  A decrease in measured muscle volume is expected, but it mainly reflects glycogen and water changes, not muscle-tissue loss. Tissue remodelling and regeneration require temporary mobilisation of body protein. Proteins are not only in muscles.  In our 12-day MRI study, muscle strength, aerobic capacity and mitochondrial function were preserved.",
+   "Our longitudinal data show that after 90 days, 93% of the remaining weight loss consists of fat mass, indicating that the lasting effect of prolonged fasting is the preferential elimination of adipose tissue rather than persistent lean tissue loss"
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q28"
+ },
+ {
+  "topic": "Side effects",
+  "q": "Is it dangerous not to eat proteins during fasting?",
+  "a": [
+   "During fasting: no protein is needed — and that is the point.  We give no proteins during fasting. This is not an oversight: the temporary absence of protein and energy is part of the therapeutic signal. Amino acids are the main dietary activators of mTOR. When they are withheld, autophagy is switched on: the cellular clean-up and recycling programme that underlies many of the benefits of fasting. Giving protein during this window would blunt precisely the mechanism we are trying to activate."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q29"
+ },
+ {
+  "topic": "Side effects",
+  "q": "Will I feel well?",
+  "a": [
+   "Longer fasting periods were associated with better emotional and psychological well-being."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q30"
+ },
+ {
+  "topic": "Side effects",
+  "q": "Is fasting tolerable? What are side effects?",
+  "a": [
+   "Medically supervised fasting is generally well tolerated, but light symptoms such as headache or fatigue can occur especially in the first few days during the metabolic adaptation to fasting. Our doctors  or nurses always provide natural remedies. No serious adverse effects are linked with therapeutic fasting when it is done in our centres with medical supervision."
+  ],
+  "flag": false,
+  "stage": "before",
+  "id": "q31"
+ },
+ {
+  "topic": "Side effects",
+  "q": "Why does a body-composition scale sometimes say I lost a lot of muscle during fasting?",
+  "a": [
+   "Because bioimpedance depends strongly on hydration. Fasting changes glycogen, body water and fluid distribution. A BIA device can therefore classify water loss as “muscle loss” and produce misleading changes in body-fat percentage"
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q32"
+ },
+ {
+  "topic": "Side effects",
+  "q": "Should I take protein shakes while fasting to protect my muscle?",
+  "a": [
+   "That would contradict the rationale for fasting. In the Buchinger therapeutic fasting programme, protein intake is deliberately very low. The rationale is that temporary nutrient and amino-acid restriction is part of the fasting signal and is intended to reduce nutrient-sensing pathways such as mTOR during the fasting period. This is how to favour body regeneration."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q33"
+ },
+ {
+  "topic": "Sport",
+  "q": "Why do we recommend physical activity during fasting?",
+  "a": [
+   "Appropriate activity stimulates fat burning and helps preserve muscles. Our ketosis study also suggests that physical activity facilitates the metabolic transition towards fat oxidation to enter the fasting metabolism more rapidly and more comfortably."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q34"
+ },
+ {
+  "topic": "Sport",
+  "q": "Can I exercise while fasting?",
+  "a": [
+   "Yes. Walking, gymnastics and yoga are integral parts of the programme. Exercise is maintained at a low-to-moderate intensity and adapted to the individual. We have a clinical study ongoing in our clinic in Marbella to evaluate the benefits of physical exercice combined with fasting. All the results from our clinical studies point to the same direction that movement during fasting help preserving muscles and boost your metabolic flexibility."
+  ],
+  "flag": false,
+  "stage": "during",
+  "id": "q35"
+ },
+ {
+  "topic": "After fasting",
+  "q": "Why should I eat? I want to enjoy fasting until last day",
+  "a": [
+   "The fast does not end the moment you eat again. The first days after fasting are a transition period in which metabolism, digestion and the gut microbiome progressively adapt back to regular food intake. How this phase is managed can influence digestive comfort and how well the metabolic benefits of fasting are maintained."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q36"
+ },
+ {
+  "topic": "After fasting",
+  "q": "How long does the body take to return to normal eating after fasting?",
+  "a": [
+   "Our clinical observations suggest three phases. During the first 1–3 days, the body still retains important characteristics of fasting metabolism despite eating again. Days 4–7 represent a transition towards normal eating metabolism. From around day 8, metabolic regulation becomes more stable and nutrition can progressively become more individualised"
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q37"
+ },
+ {
+  "topic": "After fasting",
+  "q": "What should I eat first after fasting?",
+  "a": [
+   "The principle is simple: start with small, easily digestible meals and progressively increase both quantity and variety. A predominantly plant-based approach with vegetables, moderate carbohydrates and healthy fats is generally used in the early phase."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q38"
+ },
+ {
+  "topic": "After fasting",
+  "q": "Can cravings increase when I start eating again?",
+  "a": [
+   "Yes. Food thoughts and cravings can temporarily become stronger during reintroduction. This phase typically last one to several weeks before it stabilizes. The recommendation is not necessarily to suppress them, but to observe them and distinguish a craving from physiological hunger before deciding how to respond."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q39"
+ },
+ {
+  "topic": "After fasting",
+  "q": "When should protein be reintroduced after fasting?",
+  "a": [
+   "Protein should return relatively early during food reintroduction, but progressively and in forms that are easy to digest. Plant proteins can form the base, complemented by eggs, dairy and fish according to individual dietary preferences and tolerance.",
+   "For people who eat animal products, eggs can generally be introduced relatively early, fish after several days, while meat may be better introduced later, often after one to two weeks."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q40"
+ },
+ {
+  "topic": "After fasting",
+  "q": "Can I start intermittent fasting as soon as I return home?",
+  "a": [
+   "Time-restricted eating can be used as a practical long-term strategy. A 14/10 rhythm is proposed as a reasonable starting point, with adjustment according to lifestyle and individual tolerance."
+  ],
+  "flag": false,
+  "stage": "after",
+  "id": "q41"
+ }
+]</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('qa-data').textContent);
+  const STAGES = [
+    {id:'before', step:'Stage 01', name:'Before arrival',  sub:'Deciding, booking, reassuring',
+     note:'Questions that come up before a guest commits. Most are about eligibility, safety and what to expect — the answers set the expectation the whole stay is measured against.'},
+    {id:'during', step:'Stage 02', name:'During the fast', sub:'On site, in the programme',
+     note:'Questions asked once the guest is here and the fast is under way. These are mostly about what the body is doing right now, and why it is not always what the scale says.'},
+    {id:'after',  step:'Stage 03', name:'After fasting',   sub:'Reintroduction and back home',
+     note:'The transition period and life afterwards. This is where guests decide whether they will come back — worth answering as carefully as the booking questions.'}
+  ];
+  const THEME_ORDER = ["Ketosis","Hunger","Weight loss","Should I fast?","Diseases and indications","Side effects","Sport","After fasting"];
+
+  const railEl = document.getElementById('list') && document.getElementById('rail');
+  const listEl = document.getElementById('list');
+  const paneEl = document.getElementById('pane');
+  const noteEl = document.getElementById('stagenote');
+  const hintEl = document.getElementById('hint');
+  const qEl    = document.getElementById('q');
+
+  let stage = 'before';
+  let term  = '';
+  let pinned = null;
+  const isNarrow = () => window.matchMedia('(max-width:980px)').matches;
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rx  = t => new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig');
+  const hl  = s => term.length > 1 ? esc(s).replace(rx(term),'<mark>$1</mark>') : esc(s);
+
+  /* ---- stage arrows ---- */
+  STAGES.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'stage'; b.type = 'button'; b.dataset.stage = s.id;
+    b.setAttribute('role','tab');
+    b.innerHTML = '<span class="step">' + s.step + ' · ' + DATA.filter(d=>d.stage===s.id).length + ' questions</span>'
+                + '<span class="name">' + s.name + '</span>'
+                + '<span class="sub">' + s.sub + '</span>';
+    b.addEventListener('click', () => { stage = s.id; term=''; qEl.value=''; render(); });
+    railEl.appendChild(b);
+  });
+
+  /* ---- answer pane ---- */
+  function answerHTML(d){
+    let h = '<div class="pane-lab"><span>' + esc(d.topic) + '</span>'
+          + (pinned === d.id ? '<span class="pinstate">Pinned · click again to release</span>' : '') + '</div>';
+    h += '<h3>' + hl(d.q) + '</h3>';
+    if (d.flag) h += '<div class="flagnote"><span aria-hidden="true">◆</span><span><b>Medical decision.</b> Give the general picture, then hand the guest to the medical team — the real answer depends on their diagnosis and medication.</span></div>';
+    h += d.a.map(p => '<p>' + hl(p) + '</p>').join('');
+    h += '<div class="pane-tools"><button class="copy" type="button">Copy answer</button></div>';
+    return h;
+  }
+  function showAnswer(d){
+    paneEl.innerHTML = answerHTML(d);
+    paneEl.classList.toggle('pinned', pinned === d.id);
+    paneEl.querySelector('.copy').addEventListener('click', function(){
+      const btn = this;
+      navigator.clipboard.writeText(d.a.join('\n\n')).then(()=>{
+        btn.textContent='Copied'; btn.classList.add('done');
+        setTimeout(()=>{btn.textContent='Copy answer';btn.classList.remove('done');},1600);
+      }).catch(()=>{btn.textContent='Select and press Ctrl+C';});
+    });
+  }
+  function restPane(){
+    if (pinned) return;
+    paneEl.classList.remove('pinned');
+    paneEl.innerHTML = '<div class="resting"><strong>Nothing selected</strong>Move the mouse over any question on the left and its answer appears here. Click to pin it while you copy or read aloud.</div>';
+  }
+
+  /* ---- list ---- */
+  function matches(d){
+    if (term){
+      const t = term.toLowerCase();
+      return d.q.toLowerCase().includes(t) || d.a.join(' ').toLowerCase().includes(t) || d.topic.toLowerCase().includes(t);
+    }
+    return d.stage === stage;
+  }
+
+  function render(){
+    Array.from(railEl.children).forEach(b => b.setAttribute('aria-selected', !term && b.dataset.stage === stage));
+    const hits = DATA.filter(matches);
+
+    if (term){
+      noteEl.textContent = hits.length + (hits.length===1?' question':' questions') + ' matching “' + term + '”, across all three stages.';
+    } else {
+      noteEl.textContent = STAGES.find(s=>s.id===stage).note;
+    }
+    hintEl.textContent = isNarrow() ? 'Tap a question to open it' : 'Hover to read · click to pin';
+
+    listEl.innerHTML = '';
+    if (!hits.length){
+      listEl.innerHTML = '<div class="empty"><strong>Nothing matches “' + esc(term) + '”</strong>Try a shorter word — “protein”, “sleep”, “blood”.</div>';
+      pinned = null; restPane(); return;
+    }
+
+    const themes = term ? THEME_ORDER : THEME_ORDER;
+    themes.forEach(th => {
+      const inTheme = hits.filter(d => d.topic === th);
+      if (!inTheme.length) return;
+      const head = document.createElement('div');
+      head.className = 'themehead';
+      head.textContent = th + (term ? '' : '');
+      listEl.appendChild(head);
+
+      inTheme.forEach(d => {
+        const b = document.createElement('button');
+        b.className = 'qbtn' + (d.flag ? ' flagged' : '');
+        b.type = 'button';
+        b.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + hl(d.q) + '</span>';
+
+        const inl = document.createElement('div');
+        inl.className = 'inline-answer';
+        inl.innerHTML = (d.flag ? '<div class="flagnote" style="margin-top:12px"><span aria-hidden="true">◆</span><span><b>Medical decision.</b> Hand the guest to the medical team.</span></div>' : '')
+                      + d.a.map(p=>'<p>'+hl(p)+'</p>').join('');
+
+        const reveal = () => { if (!isNarrow() && !pinned){ setActive(b); showAnswer(d); } };
+        b.addEventListener('mouseenter', reveal);
+        b.addEventListener('focus', reveal);
+        b.addEventListener('click', () => {
+          if (isNarrow()){
+            const open = inl.classList.toggle('open');
+            b.classList.toggle('open', open);
+            return;
+          }
+          if (pinned === d.id){ pinned = null; showAnswer(d); }
+          else { pinned = d.id; setActive(b); showAnswer(d); }
+        });
+
+        listEl.appendChild(b);
+        listEl.appendChild(inl);
+      });
+    });
+
+    pinned = null;
+    restPane();
+  }
+
+  function setActive(btn){
+    listEl.querySelectorAll('.qbtn.active').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  listEl.addEventListener('mouseleave', () => {
+    if (pinned) return;
+    listEl.querySelectorAll('.qbtn.active').forEach(x => x.classList.remove('active'));
+    restPane();
+  });
+
+  qEl.addEventListener('input', e => { term = e.target.value.trim(); pinned = null; render(); });
+  document.getElementById('print').addEventListener('click', () => window.print());
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== qEl){ e.preventDefault(); qEl.focus(); }
+    if (e.key === 'Escape'){
+      if (pinned){ pinned = null; restPane(); listEl.querySelectorAll('.qbtn.active').forEach(x=>x.classList.remove('active')); }
+      else if (document.activeElement === qEl){ qEl.value=''; term=''; render(); }
+    }
+  });
+  window.addEventListener('resize', () => { hintEl.textContent = isNarrow() ? 'Tap a question to open it' : 'Hover to read · click to pin'; });
+
+  render();
+})();
+</script>
+</body>
+</html>

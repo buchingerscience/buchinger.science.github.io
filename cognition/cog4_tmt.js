@@ -36,8 +36,8 @@ export function init(container, api) {
         white-space: nowrap;
       }
       .tmtb-pill:hover{ transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-      .tmtb-pill.primary{ background: var(--accent, #5bc2e7); color:#fff; border-color: rgba(0,0,0,0.05); }
-      .tmtb-pill.primary:hover{ background:#67c9ea; }
+      .tmtb-pill.primary{ background: var(--accent, #3150c2); color:#fff; border-color: rgba(0,0,0,0.05); }
+      .tmtb-pill.primary:hover{ background:#3150c2; }
       .tmtb-pill.danger{ background:#fff; border-color: rgba(220,53,69,0.25); }
       .tmtb-pill.danger:hover{ background: rgba(220,53,69,0.06); }
 
@@ -107,8 +107,8 @@ export function init(container, api) {
       .tmtb-node:hover{ transform: translate(-50%, -50%) scale(1.03); box-shadow: 0 4px 14px rgba(0,0,0,0.10); }
       .tmtb-node.disabled{ cursor:not-allowed; opacity:.55; }
       .tmtb-node.active{
-        border-color: rgba(91,194,231,0.9);
-        box-shadow: 0 0 0 4px rgba(91,194,231,0.22), 0 4px 14px rgba(0,0,0,0.10);
+        border-color: rgba(49,80,194,0.9);
+        box-shadow: 0 0 0 4px rgba(49,80,194,0.22), 0 4px 14px rgba(0,0,0,0.10);
       }
       .tmtb-node.done{
         background: rgba(25,135,84,0.10);

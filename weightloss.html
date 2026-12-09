@@ -4,13 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buchinger Science – Weight Loss Estimator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@200;300;400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
   <style>
-    body { background: var(--sand); }
+    body { background: var(--paper); }
 
     /* ── Page hero ── */
     .wl-hero {
@@ -20,16 +18,15 @@
       text-align: center;
     }
     .wl-hero .eyebrow {
-      font-family: 'Josefin Sans', sans-serif;
-      font-weight: 300;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
       font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--brass);
+      letter-spacing: 0.01em;
+      color: var(--brass-light);
       margin-bottom: 16px;
     }
     .wl-hero h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-weight: 400;
       font-size: clamp(2.2rem, 5vw, 3.6rem);
       color: var(--chalk);
@@ -40,7 +37,7 @@
       max-width: 580px;
       margin: 0 auto;
       font-size: 1rem;
-      color: rgba(244,240,234,0.72);
+      color: rgba(253,250,243,0.72);
       line-height: 1.7;
     }
 
@@ -67,7 +64,7 @@
     }
 
     .wl-form-title {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-size: 1.25rem;
       font-weight: 400;
       color: var(--heading);
@@ -82,17 +79,16 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-family: 'Josefin Sans', sans-serif;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
       font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--warm-mid);
       margin-bottom: 8px;
     }
 
     .wl-label-val {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-size: 1.1rem;
       font-weight: 500;
       color: var(--heading);
@@ -145,11 +141,10 @@
       padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-soft);
-      font-family: 'Josefin Sans', sans-serif;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
       font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--warm-mid);
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
@@ -176,11 +171,10 @@
     }
 
     .wl-result-card .card-label {
-      font-family: 'Josefin Sans', sans-serif;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
       font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--brass);
       margin-bottom: 8px;
     }
@@ -197,7 +191,7 @@
     }
 
     .wl-stat-num {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-size: 2rem;
       font-weight: 500;
       color: var(--heading);
@@ -205,11 +199,10 @@
     }
 
     .wl-stat-unit {
-      font-family: 'Josefin Sans', sans-serif;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
       font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -224,11 +217,10 @@
     }
 
     .wl-chart-card .card-label {
-      font-family: 'Josefin Sans', sans-serif;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
       font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--brass);
       margin-bottom: 16px;
     }
@@ -278,7 +270,7 @@
 <body class="page-weightloss">
 
   <nav id="nav">
-    <div class="logo">Buchinger Science</div>
+    <a class="logo" href="index.html" aria-label="Buchinger Science home"><img src="logo.png" alt="Buchinger, established 1920" width="148" height="24"></a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li class="nav-dropdown-wrap">
@@ -382,7 +374,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="footer-logo">Buchinger Science</div>
+        <div class="footer-logo"><img src="logo.png" alt="Buchinger, established 1920" width="148" height="24"></div>
         <p>Clinical research on fasting, metabolism, and longevity — from the world's leading medically supervised fasting clinic.</p>
       </div>
       <div class="footer-col">
@@ -519,22 +511,22 @@
             maintainAspectRatio: false,
             scales: {
               x: {
-                title: { display: true, text: 'Fasting days', font: { family: 'Josefin Sans', size: 11 }, color: '#8a7f74' },
-                ticks: { font: { family: 'Josefin Sans', size: 10 }, color: '#8a7f74' },
-                grid: { color: 'rgba(138,127,116,0.12)' }
+                title: { display: true, text: 'Fasting days', font: { family: 'Neuf', size: 11 }, color: '#44447a' },
+                ticks: { font: { family: 'Neuf', size: 10 }, color: '#44447a' },
+                grid: { color: 'rgba(0,0,81,0.12)' }
               },
               y: {
-                title: { display: true, text: 'Weight change (kg)', font: { family: 'Josefin Sans', size: 11 }, color: '#8a7f74' },
-                ticks: { font: { family: 'Josefin Sans', size: 10 }, color: '#8a7f74' },
-                grid: { color: 'rgba(138,127,116,0.12)' }
+                title: { display: true, text: 'Weight change (kg)', font: { family: 'Neuf', size: 11 }, color: '#44447a' },
+                ticks: { font: { family: 'Neuf', size: 10 }, color: '#44447a' },
+                grid: { color: 'rgba(0,0,81,0.12)' }
               }
             },
             plugins: {
               legend: {
                 position: 'bottom',
                 labels: {
-                  font: { family: 'Josefin Sans', size: 10 },
-                  color: '#6b5f55',
+                  font: { family: 'Neuf', size: 10 },
+                  color: '#44447a',
                   filter: item => !!item.text,
                   boxWidth: 12,
                   padding: 16

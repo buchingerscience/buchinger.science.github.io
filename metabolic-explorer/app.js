@@ -400,7 +400,7 @@
                         + totalPatients + '</span>',
                     useHTML:true,
                     style:{ fontSize:(isMobile2?'13px':'15px'),
-                            fontFamily:'"Playfair Display", Georgia, serif' }
+                            fontFamily:'"Arizona Flare", Georgia, serif' }
                 },
                 plotOptions: {
                     series: { enableMouseTracking:true, stickyTracking:false,
@@ -434,7 +434,7 @@
                     { name:'Delta', type:'boxplot', data: seriesData, whiskerWidth:0,
                       lineWidth:1.5, color:'rgba(50,50,50,1)' },
                     { name:'Individuals', type:'scatter', data: scatterData,
-                      jitter:{x:0.24,y:0}, marker:{radius:3.5, lineWidth:0, fillColor:'#a8885a'},
+                      jitter:{x:0.24,y:0}, marker:{radius:3.5, lineWidth:0, fillColor:'#3150c2'},
                       opacity: 0.55, tooltip:{enabled:false},
                       states:{hover:{enabled:false}, inactive:{opacity:1}},
                       showInLegend:false }
@@ -506,7 +506,7 @@
             type: 'DataTable', namespace: 'dash_table',
             props: {
                 data: dataRows, columns: columns,
-                style_cell: { textAlign:'center', fontFamily:'Lato, sans-serif',
+                style_cell: { textAlign:'center', fontFamily:'Neuf, "Helvetica Neue", Arial, sans-serif',
                               fontSize: isMobile ? '11px' : '13px', whiteSpace:'normal',
                               wordBreak:'break-word', padding:'10px 12px', height:'auto',
                               lineHeight:'1.25', border:'none' },
@@ -628,7 +628,7 @@
             var selB = (typeof varB === 'string' && varB) ? varB : 'fasting';
             if (selA === selB) {
                 var el = document.getElementById(sankeyMountId);
-                if (el) el.innerHTML = '<div style="text-align:center; padding:40px; color:#d0021b; font-family:\"Josefin Sans\", Georgia, sans-serif;">Please select two different variables to display the Sankey diagram.</div>';
+                if (el) el.innerHTML = '<div style="text-align:center; padding:40px; color:#d0021b; font-family:\"Neuf\", Georgia, sans-serif;">Please select two different variables to display the Sankey diagram.</div>';
                 return;
             }
 
@@ -698,7 +698,7 @@
             var chart = window.Highcharts.chart(sankeyMountId, {
                 chart: { type:'sankey', backgroundColor:'white', spacingLeft:10, spacingRight:10,
                          panning:false, pinchType:'', zooming:{enabled:false}, inverted: isWide,
-                         style:{ fontFamily:'"Josefin Sans", "EB Garamond", Georgia, sans-serif' } },
+                         style:{ fontFamily:'"Neuf", "Helvetica Neue", Arial, sans-serif' } },
                 title:{ text:'' }, credits:{enabled:false},
                 plotOptions: { sankey: {
                     cursor:'pointer', linkColorMode:'from',
@@ -723,7 +723,7 @@
                     enabled:true, useHTML:true,
                     backgroundColor:'rgba(255,255,255,0.95)', borderWidth:1, borderRadius:4, shadow:true,
                     style:{ zIndex:9999, pointerEvents:'none',
-                            fontFamily:'"Josefin Sans", "EB Garamond", Georgia, sans-serif' },
+                            fontFamily:'"Neuf", "Helvetica Neue", Arial, sans-serif' },
                     formatter: function () {
                         var p = this.point || {};
                         if (p.fromNode && p.toNode) {

@@ -83,7 +83,7 @@ function ensureNewsletterStyles() {
       padding: 16px;
       transition: transform .12s ease, background .12s ease, border-color .12s ease;
     }
-    .nl-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.06); border-color: rgba(91,194,231,0.35); }
+    .nl-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.06); border-color: rgba(49,80,194,0.35); }
 
     /* Top row */
     .nl-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
@@ -117,7 +117,7 @@ function ensureNewsletterStyles() {
       user-select:none;
       white-space: nowrap;
     }
-    .btn-mini:hover { border-color: rgba(91,194,231,0.45); opacity: 1; text-decoration:none; }
+    .btn-mini:hover { border-color: rgba(49,80,194,0.45); opacity: 1; text-decoration:none; }
 
     .btn-mini.pub {
       border-color: rgba(119,242,183,0.35);

@@ -35,8 +35,8 @@ export function init(container, api) {
         white-space: nowrap;
       }
       .dots-pill:hover{ transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-      .dots-pill.primary{ background: var(--accent, #5bc2e7); color:#fff; border-color: rgba(0,0,0,0.05); }
-      .dots-pill.primary:hover{ background:#67c9ea; }
+      .dots-pill.primary{ background: var(--accent, #3150c2); color:#fff; border-color: rgba(0,0,0,0.05); }
+      .dots-pill.primary:hover{ background:#3150c2; }
       .dots-pill.danger{ background:#fff; border-color: rgba(220,53,69,0.25); }
       .dots-pill.danger:hover{ background: rgba(220,53,69,0.06); }
 
@@ -86,7 +86,7 @@ export function init(container, api) {
       .dots-bar{
         height: 100%;
         width: 0%;
-        background: var(--accent, #5bc2e7);
+        background: var(--accent, #3150c2);
         transition: width .12s linear;
       }
 
@@ -154,8 +154,8 @@ export function init(container, api) {
         outline: none;
       }
       .dots-controls select:focus{
-        box-shadow: 0 0 0 4px rgba(91,194,231,0.25);
-        border-color: rgba(91,194,231,0.65);
+        box-shadow: 0 0 0 4px rgba(49,80,194,0.25);
+        border-color: rgba(49,80,194,0.65);
       }
 
       .dots-table{ width:100%; border-collapse: collapse; }

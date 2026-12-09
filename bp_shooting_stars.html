@@ -4,24 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blood Pressure — 100 Responders</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-  <style>
+  <link rel="stylesheet" href="fonts.css">
+<style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #1a1510;
-      --sand: #e8ddd0;
-      --brass: #a8885a;
-      --brass-light: #c9a870;
-      --stone: #5a5048;
+      --bg: #00003d;
+      --sand: #e7e6ee;
+      --brass: #3150c2;
+      --brass-light: #8fa3e0;
+      --stone: #44447a;
     }
 
     body {
       background: var(--bg);
       color: var(--sand);
-      font-family: 'Josefin Sans', sans-serif;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -39,7 +37,7 @@
       animation: fadeUp 0.8s ease 0.2s forwards;
     }
     .header h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-weight: 400;
       font-size: clamp(1.05rem, 2.4vw, 1.7rem);
       letter-spacing: 0.01em;
@@ -47,9 +45,8 @@
       margin-bottom: 6px;
     }
     .header p {
-      font-size: 0.63rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
       color: var(--brass);
     }
 
@@ -63,9 +60,8 @@
 
     /* patient index */
     .patient-index {
-      font-size: 0.63rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
       color: var(--brass);
       margin-bottom: 10px;
       height: 14px;
@@ -89,14 +85,13 @@
     }
 
     .bp-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-size: 0.81rem;
+      letter-spacing: 0.01em;
       color: var(--stone);
     }
 
     .bp-value {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-weight: 700;
       font-size: clamp(2.8rem, 11vw, 6rem);
       line-height: 1;
@@ -106,9 +101,8 @@
     }
 
     .bp-unit {
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
       color: var(--stone);
     }
 
@@ -135,14 +129,13 @@
       gap: 4px;
     }
     .meta-val {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-size: clamp(1.1rem, 3vw, 1.6rem);
       color: var(--sand);
     }
     .meta-label {
-      font-size: 0.58rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.01em;
       color: var(--stone);
     }
 
@@ -150,7 +143,7 @@
     .progress-track {
       width: 100%;
       height: 1px;
-      background: rgba(90,80,72,0.35);
+      background: rgba(0,0,81,0.35);
       margin-bottom: 14px;
       border-radius: 1px;
       overflow: hidden;
@@ -162,9 +155,8 @@
       transition: width 0.2s linear;
     }
     .progress-label {
-      font-size: 0.58rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.01em;
       color: var(--stone);
       text-align: center;
     }
@@ -180,7 +172,7 @@
     .summary.visible { display: flex; animation: fadeUp 0.8s ease forwards; }
 
     .summary-title {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-style: italic;
       font-weight: 400;
       font-size: clamp(1.4rem, 3.5vw, 2.2rem);
@@ -197,15 +189,14 @@
     }
     .summary-stat { text-align: center; }
     .summary-num {
-      font-family: 'Playfair Display', serif;
+      font-family: "Arizona Flare", Georgia, serif;
       font-size: clamp(2.2rem, 6vw, 3.5rem);
       color: var(--brass-light);
       line-height: 1;
     }
     .summary-desc {
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      font-size: 0.81rem;
+      letter-spacing: 0.01em;
       color: var(--brass);
       margin-top: 6px;
     }
@@ -214,10 +205,9 @@
       background: none;
       border: 1px solid var(--brass);
       color: var(--brass-light);
-      font-family: 'Josefin Sans', sans-serif;
-      font-size: 0.66rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      font-family: "Neuf", "Helvetica Neue", Arial, sans-serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.01em;
       padding: 11px 32px;
       cursor: pointer;
       transition: background 0.2s, color 0.2s;

@@ -1,0 +1,12 @@
+/*
+ * Buchinger corporate typefaces (same files as sciencepage.html).
+ *   Arizona Flare – serif for headings and body text
+ *   Neuf          – sans for navigation, labels and UI
+ *   Edict Display – italic display face for quotes
+ */
+@font-face{font-family:"Arizona Flare";src:url("fonts/ArizonaFlare-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Arizona Flare";src:url("fonts/ArizonaFlare-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Arizona Flare";src:url("fonts/ArizonaFlare-Medium.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Neuf";src:url("fonts/Neuf-Regular.woff2") format("woff2");font-weight:100 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Neuf";src:url("fonts/Neuf-SemiBold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Edict Display";src:url("fonts/EdictDisplay-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}

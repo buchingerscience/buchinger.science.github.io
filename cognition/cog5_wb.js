@@ -38,8 +38,8 @@ export function init(container, api) {
         white-space: nowrap;
       }
       .wb-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-      .wb-pill.primary { background: var(--accent, #5bc2e7); color: #fff; border-color: rgba(0,0,0,0.05); }
-      .wb-pill.primary:hover { background: #67c9ea; }
+      .wb-pill.primary { background: var(--accent, #3150c2); color: #fff; border-color: rgba(0,0,0,0.05); }
+      .wb-pill.primary:hover { background: #3150c2; }
       .wb-pill.danger { background: #fff; border-color: rgba(220,53,69,0.25); }
       .wb-pill.danger:hover { background: rgba(220,53,69,0.06); }
 
@@ -51,7 +51,7 @@ export function init(container, api) {
         border: 0; background: transparent; padding: 8px 12px; cursor:pointer;
         font-size: 13px;
       }
-      .wb-seg button.active { background: rgba(91,194,231,0.18); color: #0b4f6c; }
+      .wb-seg button.active { background: rgba(49,80,194,0.18); color: #0b4f6c; }
 
       .wb-grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
       @media (max-width: 900px) { .wb-grid { grid-template-columns: 1fr; } }

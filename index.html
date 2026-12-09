@@ -4,13 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buchinger Science – The Science of Fasting</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@200;300;400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <!-- Index-specific: fixed nav + scrollytelling overrides -->
   <style>
-    body { background: var(--sand); }
+    body { background: var(--paper); }
 
     /* Fixed transparent nav for scrollytelling hero */
     nav {
@@ -22,23 +20,26 @@
       transition: background 0.5s, border-color 0.5s;
     }
     nav .logo { color: var(--sand); }
-    nav a { color: rgba(232,221,208,0.75); }
-    nav a:hover, nav a:focus { background: rgba(255,255,255,0.08); border-color: transparent; color: var(--sand); }
-    nav a.active { background: var(--brass); color: var(--sand); border-color: var(--brass); }
-    nav .nav-toggle { color: rgba(232,221,208,0.85); }
+    /* white logo while the nav floats over the dark hero */
+    nav:not(.nav--scrolled):not(.menu-open) .logo img { filter: brightness(0) invert(1); }
+    nav a, nav .nav-dropdown-btn { color: rgba(253,250,243,0.85); }
+    nav.nav--scrolled .nav-dropdown-btn, nav.menu-open .nav-dropdown-btn { color: var(--ink); }
+    nav a:hover, nav a:focus { background: transparent; border-color: transparent; color: var(--paper); text-decoration: underline; }
+    nav a.active { background: transparent; color: var(--paper); border-color: transparent; text-decoration: underline; }
+    nav .nav-toggle { color: rgba(231,230,238,0.85); }
     nav.nav--scrolled .nav-toggle { color: var(--warm-dark); }
     nav.menu-open .nav-toggle { color: var(--warm-dark); }
 
     nav.nav--scrolled {
-      background: rgba(244,240,234,0.94);
+      background: rgba(253,250,243,0.94);
       backdrop-filter: blur(16px);
       border-bottom-color: var(--stone);
       box-shadow: none;
     }
     nav.nav--scrolled .logo { color: var(--warm-dark); }
-    nav.nav--scrolled a { color: var(--warm-mid); }
-    nav.nav--scrolled a:hover { background: var(--stone); border-color: transparent; color: var(--warm-dark); }
-    nav.nav--scrolled a.active { background: var(--brass); color: var(--chalk); border-color: var(--brass); }
+    nav.nav--scrolled a { color: var(--ink); }
+    nav.nav--scrolled a:hover { background: transparent; border-color: transparent; color: var(--ink); }
+    nav.nav--scrolled a.active { background: transparent; color: var(--ink); border-color: transparent; }
   </style>
 </head>
 
@@ -49,7 +50,7 @@
 
   <!-- Navigation -->
   <nav id="nav">
-    <div class="logo">Buchinger Science</div>
+    <a class="logo" href="index.html" aria-label="Buchinger Science home"><img src="logo.png" alt="Buchinger, established 1920" width="148" height="24"></a>
     <ul>
       <li><a href="index.html" class="active">Home</a></li>
       <li class="nav-dropdown-wrap">
@@ -179,24 +180,24 @@
     <div class="sticky-panel">
       <div class="panel-inner panel-weight">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
-          <line x1="52" y1="32" x2="52" y2="360" stroke="rgba(232,221,208,0.15)" stroke-width="0.75"/>
-          <line x1="52" y1="360" x2="380" y2="360" stroke="rgba(232,221,208,0.15)" stroke-width="0.75"/>
+          <line x1="52" y1="32" x2="52" y2="360" stroke="rgba(231,230,238,0.15)" stroke-width="0.75"/>
+          <line x1="52" y1="360" x2="380" y2="360" stroke="rgba(231,230,238,0.15)" stroke-width="0.75"/>
           <!-- Before bar -->
-          <rect x="100" y="60" width="80" height="300" fill="rgba(232,221,208,0.3)" rx="2"/>
+          <rect x="100" y="60" width="80" height="300" fill="rgba(231,230,238,0.3)" rx="2"/>
           <!-- After bar -->
-          <rect x="240" y="180" width="80" height="180" fill="#a8885a" rx="2" opacity="0.85"/>
+          <rect x="240" y="180" width="80" height="180" fill="#3150c2" rx="2" opacity="0.85"/>
           <!-- Labels -->
-          <text x="140" y="50" fill="rgba(232,221,208,0.5)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5">BEFORE</text>
-          <text x="280" y="170" fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5">AFTER FASTING</text>
+          <text x="140" y="50" fill="rgba(231,230,238,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5">BEFORE</text>
+          <text x="280" y="170" fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5">AFTER FASTING</text>
           <!-- Tick lines -->
-          <line x1="46" y1="60" x2="52" y2="60" stroke="rgba(232,221,208,0.3)" stroke-width="0.75"/>
-          <line x1="46" y1="180" x2="52" y2="180" stroke="rgba(232,221,208,0.3)" stroke-width="0.75"/>
-          <line x1="46" y1="360" x2="52" y2="360" stroke="rgba(232,221,208,0.3)" stroke-width="0.75"/>
+          <line x1="46" y1="60" x2="52" y2="60" stroke="rgba(231,230,238,0.3)" stroke-width="0.75"/>
+          <line x1="46" y1="180" x2="52" y2="180" stroke="rgba(231,230,238,0.3)" stroke-width="0.75"/>
+          <line x1="46" y1="360" x2="52" y2="360" stroke="rgba(231,230,238,0.3)" stroke-width="0.75"/>
           <!-- Title -->
-          <text x="210" y="20" fill="rgba(232,221,208,0.35)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5">BODY WEIGHT · 12-DAY FASTING</text>
+          <text x="210" y="20" fill="rgba(231,230,238,0.35)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5">BODY WEIGHT · 12-DAY FASTING</text>
           <!-- Drop indicator -->
-          <line x1="180" y1="180" x2="240" y2="180" stroke="#a8885a" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.5"/>
-          <text x="210" y="175" fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1">−7.4%</text>
+          <line x1="180" y1="180" x2="240" y2="180" stroke="#3150c2" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.5"/>
+          <text x="210" y="175" fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1">−7.4%</text>
         </svg>
       </div>
     </div>
@@ -208,51 +209,51 @@
         <p>Across 1,422 patients, weight fell consistently and substantially — up to −11.1 kg in men over 20 fasting days. The loss is predominantly fat mass, not muscle.</p>
         <svg viewBox="0 0 450 290" style="width:100%;height:auto;max-height:36vh;display:block;margin:16px 0 4px" xmlns="http://www.w3.org/2000/svg" aria-label="Weight change by fasting day for males and females">
           <!-- Axes -->
-          <line x1="60" y1="20" x2="60" y2="252" stroke="rgba(168,136,90,0.3)" stroke-width="0.75"/>
-          <line x1="60" y1="252" x2="378" y2="252" stroke="rgba(168,136,90,0.3)" stroke-width="0.75"/>
+          <line x1="60" y1="20" x2="60" y2="252" stroke="rgba(49,80,194,0.3)" stroke-width="0.75"/>
+          <line x1="60" y1="252" x2="378" y2="252" stroke="rgba(49,80,194,0.3)" stroke-width="0.75"/>
           <!-- Grid lines -->
-          <line x1="60" y1="97" x2="378" y2="97" stroke="rgba(168,136,90,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
-          <line x1="60" y1="174" x2="378" y2="174" stroke="rgba(168,136,90,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <line x1="60" y1="97" x2="378" y2="97" stroke="rgba(49,80,194,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <line x1="60" y1="174" x2="378" y2="174" stroke="rgba(49,80,194,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
           <!-- Trend lines (dashed) -->
-          <path d="M60,20 L138,61 L215,74 L293,103 L370,132" fill="none" stroke="#c9a870" stroke-width="2.2" stroke-dasharray="7 3" stroke-linecap="round" opacity="0.85"/>
-          <path d="M60,20 L138,80 L215,104 L293,144 L370,190" fill="none" stroke="#a8885a" stroke-width="2.2" stroke-dasharray="7 3" stroke-linecap="round" opacity="0.85"/>
+          <path d="M60,20 L138,61 L215,74 L293,103 L370,132" fill="none" stroke="#8fa3e0" stroke-width="2.2" stroke-dasharray="7 3" stroke-linecap="round" opacity="0.85"/>
+          <path d="M60,20 L138,80 L215,104 L293,144 L370,190" fill="none" stroke="#3150c2" stroke-width="2.2" stroke-dasharray="7 3" stroke-linecap="round" opacity="0.85"/>
           <!-- Female points (open circles) -->
-          <circle cx="60"  cy="20"  r="5" fill="none" stroke="#c9a870" stroke-width="2"/>
-          <circle cx="138" cy="61"  r="5" fill="none" stroke="#c9a870" stroke-width="2"/>
-          <circle cx="215" cy="74"  r="5" fill="none" stroke="#c9a870" stroke-width="2"/>
-          <circle cx="293" cy="103" r="5" fill="none" stroke="#c9a870" stroke-width="2"/>
-          <circle cx="370" cy="132" r="5" fill="none" stroke="#c9a870" stroke-width="2"/>
+          <circle cx="60"  cy="20"  r="5" fill="none" stroke="#8fa3e0" stroke-width="2"/>
+          <circle cx="138" cy="61"  r="5" fill="none" stroke="#8fa3e0" stroke-width="2"/>
+          <circle cx="215" cy="74"  r="5" fill="none" stroke="#8fa3e0" stroke-width="2"/>
+          <circle cx="293" cy="103" r="5" fill="none" stroke="#8fa3e0" stroke-width="2"/>
+          <circle cx="370" cy="132" r="5" fill="none" stroke="#8fa3e0" stroke-width="2"/>
           <!-- Male points (filled triangles ▲) -->
-          <polygon points="60,15 55,25 65,25"   fill="#a8885a" opacity="0.9"/>
-          <polygon points="138,75 133,85 143,85" fill="#a8885a" opacity="0.9"/>
-          <polygon points="215,99 210,109 220,109" fill="#a8885a" opacity="0.9"/>
-          <polygon points="293,139 288,149 298,149" fill="#a8885a" opacity="0.9"/>
-          <polygon points="370,185 365,195 375,195" fill="#a8885a" opacity="0.9"/>
+          <polygon points="60,15 55,25 65,25"   fill="#3150c2" opacity="0.9"/>
+          <polygon points="138,75 133,85 143,85" fill="#3150c2" opacity="0.9"/>
+          <polygon points="215,99 210,109 220,109" fill="#3150c2" opacity="0.9"/>
+          <polygon points="293,139 288,149 298,149" fill="#3150c2" opacity="0.9"/>
+          <polygon points="370,185 365,195 375,195" fill="#3150c2" opacity="0.9"/>
           <!-- Data labels -->
-          <text x="126" y="52"  fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−2.7</text>
-          <text x="203" y="63"  fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−3.5</text>
-          <text x="281" y="93"  fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−5.4</text>
-          <text x="375" y="120" fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="14" text-anchor="start" opacity="0.9" font-weight="500">−7.3 kg</text>
-          <text x="150" y="112" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−3.9</text>
-          <text x="227" y="135" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−5.5</text>
-          <text x="305" y="177" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−8.1</text>
-          <text x="375" y="178" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="14" text-anchor="start" opacity="0.9" font-weight="500">−11.1 kg</text>
+          <text x="126" y="52"  fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−2.7</text>
+          <text x="203" y="63"  fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−3.5</text>
+          <text x="281" y="93"  fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−5.4</text>
+          <text x="375" y="120" fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="14" text-anchor="start" opacity="0.9" font-weight="500">−7.3 kg</text>
+          <text x="150" y="112" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−3.9</text>
+          <text x="227" y="135" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−5.5</text>
+          <text x="305" y="177" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="16" text-anchor="middle" opacity="0.85">−8.1</text>
+          <text x="375" y="178" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="14" text-anchor="start" opacity="0.9" font-weight="500">−11.1 kg</text>
           <!-- Group labels -->
-          <text x="302" y="48"  fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="12" letter-spacing="1.5" opacity="0.75">FEMALES</text>
-          <text x="155" y="175" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="12" letter-spacing="1.5" opacity="0.75">MALES</text>
+          <text x="302" y="48"  fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" letter-spacing="1.5" opacity="0.75">FEMALES</text>
+          <text x="155" y="175" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" letter-spacing="1.5" opacity="0.75">MALES</text>
           <!-- X axis labels -->
-          <text x="60"  y="268" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="middle">0</text>
-          <text x="138" y="268" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="middle">5</text>
-          <text x="215" y="268" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="middle">10</text>
-          <text x="293" y="268" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="middle">15</text>
-          <text x="370" y="268" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="middle">20</text>
-          <text x="215" y="283" fill="rgba(168,136,90,0.4)" font-family="'Josefin Sans',sans-serif" font-size="11" text-anchor="middle" letter-spacing="2">FASTING DAYS</text>
+          <text x="60"  y="268" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="middle">0</text>
+          <text x="138" y="268" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="middle">5</text>
+          <text x="215" y="268" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="middle">10</text>
+          <text x="293" y="268" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="middle">15</text>
+          <text x="370" y="268" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="middle">20</text>
+          <text x="215" y="283" fill="rgba(49,80,194,0.4)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="11" text-anchor="middle" letter-spacing="2">FASTING DAYS</text>
           <!-- Y axis labels -->
-          <text x="54" y="24"  fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="end">0</text>
-          <text x="54" y="101" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="end">−5</text>
-          <text x="54" y="178" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="end">−10</text>
-          <text x="54" y="255" fill="rgba(168,136,90,0.5)" font-family="'Josefin Sans',sans-serif" font-size="12" text-anchor="end">−15</text>
-          <text x="14" y="148" fill="rgba(168,136,90,0.4)" font-family="'Josefin Sans',sans-serif" font-size="11" text-anchor="middle" letter-spacing="1" transform="rotate(-90 14 140)">WEIGHT CHANGE (KG)</text>
+          <text x="54" y="24"  fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="end">0</text>
+          <text x="54" y="101" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="end">−5</text>
+          <text x="54" y="178" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="end">−10</text>
+          <text x="54" y="255" fill="rgba(49,80,194,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="12" text-anchor="end">−15</text>
+          <text x="14" y="148" fill="rgba(49,80,194,0.4)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="11" text-anchor="middle" letter-spacing="1" transform="rotate(-90 14 140)">WEIGHT CHANGE (KG)</text>
         </svg>
       </div>
 
@@ -304,25 +305,25 @@
       <div class="panel-inner panel-fat">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
           <!-- Title -->
-          <text x="210" y="20" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">ABDOMINAL FAT · MRI ANALYSIS</text>
+          <text x="210" y="20" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">ABDOMINAL FAT · MRI ANALYSIS</text>
           <!-- Torso outline (simplified) -->
-          <path d="M 155 80 Q 140 100 135 150 Q 128 210 130 280 Q 132 320 155 350 Q 175 370 210 372 Q 245 370 265 350 Q 288 320 290 280 Q 292 210 285 150 Q 280 100 265 80 Q 245 60 210 58 Q 175 60 155 80 Z" fill="none" stroke="#cfc3b0" stroke-width="1.2" opacity="0.5"/>
+          <path d="M 155 80 Q 140 100 135 150 Q 128 210 130 280 Q 132 320 155 350 Q 175 370 210 372 Q 245 370 265 350 Q 288 320 290 280 Q 292 210 285 150 Q 280 100 265 80 Q 245 60 210 58 Q 175 60 155 80 Z" fill="none" stroke="#dcdbe5" stroke-width="1.2" opacity="0.5"/>
           <!-- Subcutaneous fat zone -->
-          <ellipse cx="210" cy="220" rx="75" ry="65" fill="rgba(168,136,90,0.25)" stroke="#a8885a" stroke-width="0.75" stroke-dasharray="4 3" opacity="0.7"/>
+          <ellipse cx="210" cy="220" rx="75" ry="65" fill="rgba(49,80,194,0.25)" stroke="#3150c2" stroke-width="0.75" stroke-dasharray="4 3" opacity="0.7"/>
           <!-- Visceral fat zone -->
-          <ellipse cx="210" cy="220" rx="42" ry="36" fill="#a8885a" opacity="0.6"/>
+          <ellipse cx="210" cy="220" rx="42" ry="36" fill="#3150c2" opacity="0.6"/>
           <!-- Label — visceral -->
-          <line x1="252" y1="210" x2="300" y2="185" stroke="#a8885a" stroke-width="0.75" opacity="0.7"/>
-          <text x="305" y="183" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1">VISCERAL FAT</text>
-          <text x="305" y="195" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1">−20.8%</text>
+          <line x1="252" y1="210" x2="300" y2="185" stroke="#3150c2" stroke-width="0.75" opacity="0.7"/>
+          <text x="305" y="183" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1">VISCERAL FAT</text>
+          <text x="305" y="195" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1">−20.8%</text>
           <!-- Label — subcutaneous -->
-          <line x1="135" y1="255" x2="90" y2="278" stroke="#cfc3b0" stroke-width="0.75" opacity="0.6"/>
-          <text x="20" y="276" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1" opacity="0.6">SUBCUTANEOUS</text>
+          <line x1="135" y1="255" x2="90" y2="278" stroke="#dcdbe5" stroke-width="0.75" opacity="0.6"/>
+          <text x="20" y="276" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1" opacity="0.6">SUBCUTANEOUS</text>
           <!-- Legend -->
-          <circle cx="72" cy="390" r="5" fill="#a8885a" opacity="0.6"/>
-          <text x="84" y="394" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5">VISCERAL FAT</text>
-          <circle cx="178" cy="390" r="5" fill="rgba(168,136,90,0.3)" stroke="#a8885a" stroke-width="0.75"/>
-          <text x="190" y="394" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5">SUBCUTANEOUS</text>
+          <circle cx="72" cy="390" r="5" fill="#3150c2" opacity="0.6"/>
+          <text x="84" y="394" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5">VISCERAL FAT</text>
+          <circle cx="178" cy="390" r="5" fill="rgba(49,80,194,0.3)" stroke="#3150c2" stroke-width="0.75"/>
+          <text x="190" y="394" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5">SUBCUTANEOUS</text>
         </svg>
       </div>
     </div>
@@ -354,30 +355,30 @@
       <div class="panel-inner panel-glycemia">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
           <!-- Axes -->
-          <line x1="52" y1="32" x2="52" y2="340" stroke="rgba(232,221,208,0.15)" stroke-width="0.75"/>
-          <line x1="52" y1="340" x2="390" y2="340" stroke="rgba(232,221,208,0.15)" stroke-width="0.75"/>
+          <line x1="52" y1="32" x2="52" y2="340" stroke="rgba(231,230,238,0.15)" stroke-width="0.75"/>
+          <line x1="52" y1="340" x2="390" y2="340" stroke="rgba(231,230,238,0.15)" stroke-width="0.75"/>
           <!-- Grid lines -->
-          <line x1="52" y1="260" x2="390" y2="260" stroke="rgba(232,221,208,0.06)" stroke-width="0.6" stroke-dasharray="4 4"/>
-          <line x1="52" y1="180" x2="390" y2="180" stroke="rgba(232,221,208,0.06)" stroke-width="0.6" stroke-dasharray="4 4"/>
-          <line x1="52" y1="100" x2="390" y2="100" stroke="rgba(232,221,208,0.06)" stroke-width="0.6" stroke-dasharray="4 4"/>
+          <line x1="52" y1="260" x2="390" y2="260" stroke="rgba(231,230,238,0.06)" stroke-width="0.6" stroke-dasharray="4 4"/>
+          <line x1="52" y1="180" x2="390" y2="180" stroke="rgba(231,230,238,0.06)" stroke-width="0.6" stroke-dasharray="4 4"/>
+          <line x1="52" y1="100" x2="390" y2="100" stroke="rgba(231,230,238,0.06)" stroke-width="0.6" stroke-dasharray="4 4"/>
           <!-- Normal range dashed line -->
-          <line x1="52" y1="240" x2="390" y2="240" stroke="#c9a870" stroke-width="0.75" stroke-dasharray="6 4" opacity="0.4"/>
-          <text x="395" y="243" fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="7" letter-spacing="1" opacity="0.5">NORMAL</text>
+          <line x1="52" y1="240" x2="390" y2="240" stroke="#8fa3e0" stroke-width="0.75" stroke-dasharray="6 4" opacity="0.4"/>
+          <text x="395" y="243" fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="7" letter-spacing="1" opacity="0.5">NORMAL</text>
           <!-- Glucose declining curve -->
-          <path d="M 52 120 Q 120 130 180 160 Q 250 195 320 225 Q 355 238 390 242" fill="none" stroke="#c9a870" stroke-width="2.2" stroke-linecap="round"/>
-          <polygon points="52,120 120,130 180,160 250,195 320,225 390,242 390,340 52,340" fill="#c9a870" opacity="0.07"/>
+          <path d="M 52 120 Q 120 130 180 160 Q 250 195 320 225 Q 355 238 390 242" fill="none" stroke="#8fa3e0" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="52,120 120,130 180,160 250,195 320,225 390,242 390,340 52,340" fill="#8fa3e0" opacity="0.07"/>
           <!-- Start/end dots -->
-          <circle cx="52" cy="120" r="4" fill="#c9a870" opacity="0.8"/>
-          <circle cx="390" cy="242" r="4" fill="#c9a870" opacity="0.9"/>
+          <circle cx="52" cy="120" r="4" fill="#8fa3e0" opacity="0.8"/>
+          <circle cx="390" cy="242" r="4" fill="#8fa3e0" opacity="0.9"/>
           <!-- Axis labels -->
-          <text x="220" y="368" fill="rgba(232,221,208,0.3)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2" opacity="0.6">FASTING DAYS</text>
-          <text x="20" y="200" fill="rgba(232,221,208,0.3)" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5" transform="rotate(-90 20 200)" opacity="0.6">BLOOD GLUCOSE</text>
+          <text x="220" y="368" fill="rgba(231,230,238,0.3)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2" opacity="0.6">FASTING DAYS</text>
+          <text x="20" y="200" fill="rgba(231,230,238,0.3)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5" transform="rotate(-90 20 200)" opacity="0.6">BLOOD GLUCOSE</text>
           <!-- Day ticks -->
-          <text x="52" y="354" fill="rgba(232,221,208,0.3)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" opacity="0.5">0</text>
-          <text x="180" y="354" fill="rgba(232,221,208,0.3)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" opacity="0.5">4d</text>
-          <text x="320" y="354" fill="rgba(232,221,208,0.3)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" opacity="0.5">10d</text>
+          <text x="52" y="354" fill="rgba(231,230,238,0.3)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" opacity="0.5">0</text>
+          <text x="180" y="354" fill="rgba(231,230,238,0.3)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" opacity="0.5">4d</text>
+          <text x="320" y="354" fill="rgba(231,230,238,0.3)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" opacity="0.5">10d</text>
           <!-- Title -->
-          <text x="210" y="20" fill="rgba(232,221,208,0.35)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5">BLOOD GLUCOSE · FASTING DAYS</text>
+          <text x="210" y="20" fill="rgba(231,230,238,0.35)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5">BLOOD GLUCOSE · FASTING DAYS</text>
         </svg>
       </div>
     </div>
@@ -405,36 +406,36 @@
       <div class="panel-inner panel-inflammation">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
           <!-- Title -->
-          <text x="210" y="20" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">CRP RESPONSE · BASELINE DEPENDENT</text>
+          <text x="210" y="20" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">CRP RESPONSE · BASELINE DEPENDENT</text>
           <!-- Axes -->
-          <line x1="52" y1="32" x2="52" y2="340" stroke="#cfc3b0" stroke-width="0.75" opacity="0.4"/>
-          <line x1="52" y1="340" x2="390" y2="340" stroke="#cfc3b0" stroke-width="0.75" opacity="0.4"/>
+          <line x1="52" y1="32" x2="52" y2="340" stroke="#dcdbe5" stroke-width="0.75" opacity="0.4"/>
+          <line x1="52" y1="340" x2="390" y2="340" stroke="#dcdbe5" stroke-width="0.75" opacity="0.4"/>
           <!-- Group labels at top -->
-          <text x="165" y="45" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.7">HIGH BASELINE</text>
-          <text x="320" y="45" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.5">LOW BASELINE</text>
+          <text x="165" y="45" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.7">HIGH BASELINE</text>
+          <text x="320" y="45" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.5">LOW BASELINE</text>
           <!-- High baseline group: steep declining lines -->
-          <path d="M 110 80 Q 140 110 170 230" fill="none" stroke="#a8885a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-          <path d="M 120 80 Q 155 115 175 220" fill="none" stroke="#a8885a" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
-          <path d="M 130 80 Q 160 125 180 240" fill="none" stroke="#a8885a" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
-          <path d="M 140 80 Q 170 130 185 238" fill="none" stroke="#a8885a" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
-          <path d="M 150 90 Q 175 135 190 235" fill="none" stroke="#a8885a" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+          <path d="M 110 80 Q 140 110 170 230" fill="none" stroke="#3150c2" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <path d="M 120 80 Q 155 115 175 220" fill="none" stroke="#3150c2" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+          <path d="M 130 80 Q 160 125 180 240" fill="none" stroke="#3150c2" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+          <path d="M 140 80 Q 170 130 185 238" fill="none" stroke="#3150c2" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          <path d="M 150 90 Q 175 135 190 235" fill="none" stroke="#3150c2" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
           <!-- Low baseline group: flat/slight lines -->
-          <path d="M 270 270 Q 305 268 360 272" fill="none" stroke="rgba(168,136,90,0.3)" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M 270 278 Q 305 275 360 280" fill="none" stroke="rgba(168,136,90,0.25)" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M 270 265 Q 305 264 360 267" fill="none" stroke="rgba(168,136,90,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M 270 270 Q 305 268 360 272" fill="none" stroke="rgba(49,80,194,0.3)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M 270 278 Q 305 275 360 280" fill="none" stroke="rgba(49,80,194,0.25)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M 270 265 Q 305 264 360 267" fill="none" stroke="rgba(49,80,194,0.2)" stroke-width="1.2" stroke-linecap="round"/>
           <!-- Start dots high baseline -->
-          <circle cx="110" cy="80" r="3.5" fill="#a8885a" opacity="0.8"/>
-          <circle cx="120" cy="80" r="3" fill="#a8885a" opacity="0.65"/>
-          <circle cx="130" cy="80" r="3" fill="#a8885a" opacity="0.55"/>
+          <circle cx="110" cy="80" r="3.5" fill="#3150c2" opacity="0.8"/>
+          <circle cx="120" cy="80" r="3" fill="#3150c2" opacity="0.65"/>
+          <circle cx="130" cy="80" r="3" fill="#3150c2" opacity="0.55"/>
           <!-- End dots high baseline -->
-          <circle cx="170" cy="230" r="3.5" fill="#a8885a" opacity="0.7"/>
+          <circle cx="170" cy="230" r="3.5" fill="#3150c2" opacity="0.7"/>
           <!-- Start dots low baseline -->
-          <circle cx="270" cy="270" r="3" fill="rgba(168,136,90,0.4)"/>
-          <circle cx="270" cy="278" r="3" fill="rgba(168,136,90,0.35)"/>
+          <circle cx="270" cy="270" r="3" fill="rgba(49,80,194,0.4)"/>
+          <circle cx="270" cy="278" r="3" fill="rgba(49,80,194,0.35)"/>
           <!-- Axis labels -->
-          <text x="52" y="354" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" opacity="0.5">0</text>
-          <text x="220" y="354" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" opacity="0.5">FASTING DAYS →</text>
-          <text x="20" y="200" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5" transform="rotate(-90 20 200)" opacity="0.6">CRP LEVEL</text>
+          <text x="52" y="354" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" opacity="0.5">0</text>
+          <text x="220" y="354" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" opacity="0.5">FASTING DAYS →</text>
+          <text x="20" y="200" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5" transform="rotate(-90 20 200)" opacity="0.6">CRP LEVEL</text>
         </svg>
       </div>
     </div>
@@ -460,22 +461,22 @@
     <div class="sticky-panel">
       <div class="panel-inner panel-nervous">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="210" cy="195" r="130" fill="none" stroke="rgba(232,221,208,0.08)" stroke-width="1"/>
-          <circle cx="210" cy="195" r="90" fill="none" stroke="rgba(232,221,208,0.05)" stroke-width="1"/>
-          <path d="M 210 65 A 130 130 0 0 1 340 195" fill="none" stroke="#c9a870" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
-          <path d="M 210 65 A 130 130 0 1 0 340 195" fill="none" stroke="rgba(232,221,208,0.2)" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="210" cy="65" r="5" fill="#c9a870" opacity="0.9"/>
-          <circle cx="340" cy="195" r="5" fill="#c9a870" opacity="0.8"/>
-          <circle cx="210" cy="325" r="4" fill="rgba(232,221,208,0.25)"/>
-          <circle cx="80" cy="195" r="4" fill="rgba(232,221,208,0.2)"/>
-          <text x="66" y="326" fill="rgba(232,221,208,0.35)" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5">HEART RATE VARIABILITY</text>
-          <rect x="66" y="340" width="90" height="9" rx="1" fill="rgba(232,221,208,0.18)"/>
-          <text x="162" y="349" fill="rgba(232,221,208,0.4)" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1">BEFORE</text>
-          <rect x="66" y="356" width="140" height="9" rx="1" fill="#c9a870" opacity="0.65"/>
-          <text x="212" y="365" fill="#c9a870" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1">AFTER FASTING</text>
-          <text x="210" y="188" fill="rgba(232,221,208,0.5)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2">AUTONOMIC</text>
-          <text x="210" y="202" fill="rgba(232,221,208,0.5)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2">BALANCE</text>
-          <text x="210" y="20" fill="rgba(232,221,208,0.3)" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5">ANS MODULATION · GENESIS STUDY</text>
+          <circle cx="210" cy="195" r="130" fill="none" stroke="rgba(231,230,238,0.08)" stroke-width="1"/>
+          <circle cx="210" cy="195" r="90" fill="none" stroke="rgba(231,230,238,0.05)" stroke-width="1"/>
+          <path d="M 210 65 A 130 130 0 0 1 340 195" fill="none" stroke="#8fa3e0" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+          <path d="M 210 65 A 130 130 0 1 0 340 195" fill="none" stroke="rgba(231,230,238,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="210" cy="65" r="5" fill="#8fa3e0" opacity="0.9"/>
+          <circle cx="340" cy="195" r="5" fill="#8fa3e0" opacity="0.8"/>
+          <circle cx="210" cy="325" r="4" fill="rgba(231,230,238,0.25)"/>
+          <circle cx="80" cy="195" r="4" fill="rgba(231,230,238,0.2)"/>
+          <text x="66" y="326" fill="rgba(231,230,238,0.35)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5">HEART RATE VARIABILITY</text>
+          <rect x="66" y="340" width="90" height="9" rx="1" fill="rgba(231,230,238,0.18)"/>
+          <text x="162" y="349" fill="rgba(231,230,238,0.4)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1">BEFORE</text>
+          <rect x="66" y="356" width="140" height="9" rx="1" fill="#8fa3e0" opacity="0.65"/>
+          <text x="212" y="365" fill="#8fa3e0" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1">AFTER FASTING</text>
+          <text x="210" y="188" fill="rgba(231,230,238,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2">AUTONOMIC</text>
+          <text x="210" y="202" fill="rgba(231,230,238,0.5)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2">BALANCE</text>
+          <text x="210" y="20" fill="rgba(231,230,238,0.3)" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5">ANS MODULATION · GENESIS STUDY</text>
         </svg>
       </div>
     </div>
@@ -523,30 +524,30 @@
       <div class="panel-inner panel-muscle">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
           <!-- Title -->
-          <text x="210" y="20" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">BODY COMPOSITION · 12-DAY FAST</text>
+          <text x="210" y="20" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">BODY COMPOSITION · 12-DAY FAST</text>
           <!-- Axes -->
-          <line x1="52" y1="360" x2="390" y2="360" stroke="#cfc3b0" stroke-width="0.75" opacity="0.4"/>
-          <line x1="52" y1="32" x2="52" y2="360" stroke="#cfc3b0" stroke-width="0.75" opacity="0.4"/>
+          <line x1="52" y1="360" x2="390" y2="360" stroke="#dcdbe5" stroke-width="0.75" opacity="0.4"/>
+          <line x1="52" y1="32" x2="52" y2="360" stroke="#dcdbe5" stroke-width="0.75" opacity="0.4"/>
           <!-- Body weight — before bar -->
-          <rect x="80" y="52" width="50" height="308" fill="rgba(168,136,90,0.25)" rx="2"/>
+          <rect x="80" y="52" width="50" height="308" fill="rgba(49,80,194,0.25)" rx="2"/>
           <!-- Body weight — after bar -->
-          <rect x="136" y="80" width="50" height="280" fill="#a8885a" rx="2" opacity="0.75"/>
+          <rect x="136" y="80" width="50" height="280" fill="#3150c2" rx="2" opacity="0.75"/>
           <!-- Labels -->
-          <text x="105" y="46" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1" opacity="0.6">BEFORE</text>
-          <text x="161" y="74" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1">−7.4%</text>
+          <text x="105" y="46" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1" opacity="0.6">BEFORE</text>
+          <text x="161" y="74" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1">−7.4%</text>
           <!-- Group label body weight -->
-          <text x="118" y="385" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.6">BODY WEIGHT</text>
+          <text x="118" y="385" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.6">BODY WEIGHT</text>
           <!-- Muscle volume — before bar -->
           <rect x="220" y="72" width="50" height="288" fill="rgba(107,144,128,0.25)" rx="2"/>
           <!-- Muscle volume — after bar -->
           <rect x="276" y="100" width="50" height="260" fill="#6b9080" rx="2" opacity="0.65"/>
           <!-- Labels -->
-          <text x="245" y="66" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1" opacity="0.6">BEFORE</text>
-          <text x="301" y="94" fill="#6b9080" font-family="'Josefin Sans',sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1">−5.4%</text>
+          <text x="245" y="66" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1" opacity="0.6">BEFORE</text>
+          <text x="301" y="94" fill="#6b9080" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1">−5.4%</text>
           <!-- Group label muscle -->
-          <text x="258" y="385" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.6">MUSCLE VOLUME</text>
+          <text x="258" y="385" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="1.5" opacity="0.6">MUSCLE VOLUME</text>
           <!-- Comparison note -->
-          <text x="210" y="406" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1" opacity="0.5">Muscle loss substantially less than weight loss</text>
+          <text x="210" y="406" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="7.5" text-anchor="middle" letter-spacing="1" opacity="0.5">Muscle loss substantially less than weight loss</text>
         </svg>
       </div>
     </div>
@@ -577,28 +578,28 @@
     <div class="sticky-panel">
       <div class="panel-inner panel-longevity">
         <svg viewBox="0 0 420 420" style="width:84%;max-height:84%" xmlns="http://www.w3.org/2000/svg">
-          <line x1="52" y1="32" x2="52" y2="340" stroke="#cfc3b0" stroke-width="0.75"/>
-          <line x1="52" y1="340" x2="390" y2="340" stroke="#cfc3b0" stroke-width="0.75"/>
-          <line x1="52" y1="340" x2="390" y2="40" stroke="#cfc3b0" stroke-width="1" stroke-dasharray="6 4" opacity="0.5"/>
-          <text x="395" y="40" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1" opacity="0.5">Expected</text>
-          <circle cx="120" cy="295" r="5" fill="#a8885a" opacity="0.65"/>
-          <circle cx="165" cy="265" r="6" fill="#a8885a" opacity="0.6"/>
+          <line x1="52" y1="32" x2="52" y2="340" stroke="#dcdbe5" stroke-width="0.75"/>
+          <line x1="52" y1="340" x2="390" y2="340" stroke="#dcdbe5" stroke-width="0.75"/>
+          <line x1="52" y1="340" x2="390" y2="40" stroke="#dcdbe5" stroke-width="1" stroke-dasharray="6 4" opacity="0.5"/>
+          <text x="395" y="40" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1" opacity="0.5">Expected</text>
+          <circle cx="120" cy="295" r="5" fill="#3150c2" opacity="0.65"/>
+          <circle cx="165" cy="265" r="6" fill="#3150c2" opacity="0.6"/>
           <circle cx="210" cy="235" r="7" fill="#6b9080" opacity="0.65"/>
           <circle cx="250" cy="210" r="5" fill="#6b9080" opacity="0.6"/>
-          <circle cx="295" cy="185" r="8" fill="#a8885a" opacity="0.55"/>
+          <circle cx="295" cy="185" r="8" fill="#3150c2" opacity="0.55"/>
           <circle cx="340" cy="160" r="6" fill="#6b9080" opacity="0.6"/>
-          <circle cx="360" cy="118" r="9" fill="none" stroke="#a8885a" stroke-width="1.5"/>
-          <circle cx="360" cy="118" r="4" fill="#a8885a" opacity="0.9"/>
-          <text x="372" y="116" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1">92 yr old</text>
-          <text x="372" y="127" fill="#a8885a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1">−5.9 yrs</text>
-          <path d="M 110 306 Q 220 238 355 148" fill="none" stroke="#a8885a" stroke-width="1.5" opacity="0.5"/>
-          <text x="220" y="368" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2" opacity="0.6">CHRONOLOGICAL AGE</text>
-          <text x="20" y="195" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5" transform="rotate(-90 20 195)" opacity="0.6">BIOLOGICAL AGE</text>
+          <circle cx="360" cy="118" r="9" fill="none" stroke="#3150c2" stroke-width="1.5"/>
+          <circle cx="360" cy="118" r="4" fill="#3150c2" opacity="0.9"/>
+          <text x="372" y="116" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1">92 yr old</text>
+          <text x="372" y="127" fill="#3150c2" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1">−5.9 yrs</text>
+          <path d="M 110 306 Q 220 238 355 148" fill="none" stroke="#3150c2" stroke-width="1.5" opacity="0.5"/>
+          <text x="220" y="368" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2" opacity="0.6">CHRONOLOGICAL AGE</text>
+          <text x="20" y="195" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5" transform="rotate(-90 20 195)" opacity="0.6">BIOLOGICAL AGE</text>
           <polygon points="52,340 390,340 390,40 52,340" fill="#6b9080" opacity="0.04"/>
-          <text x="200" y="308" fill="#6b9080" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2" opacity="0.45">BIOLOGICALLY YOUNGER</text>
-          <circle cx="72" cy="390" r="5" fill="#a8885a" opacity="0.65"/>
-          <text x="84" y="394" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" letter-spacing="1.5">FASTING PATIENTS</text>
-          <text x="220" y="20" fill="#8a7a6a" font-family="'Josefin Sans',sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">BIOLOGICAL VS CHRONOLOGICAL AGE</text>
+          <text x="200" y="308" fill="#6b9080" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2" opacity="0.45">BIOLOGICALLY YOUNGER</text>
+          <circle cx="72" cy="390" r="5" fill="#3150c2" opacity="0.65"/>
+          <text x="84" y="394" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" letter-spacing="1.5">FASTING PATIENTS</text>
+          <text x="220" y="20" fill="#44447a" font-family=""Neuf", "Helvetica Neue", Arial, sans-serif" font-size="8" text-anchor="middle" letter-spacing="2.5" opacity="0.7">BIOLOGICAL VS CHRONOLOGICAL AGE</text>
         </svg>
       </div>
     </div>
@@ -800,7 +801,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="footer-logo">Buchinger Science</div>
+        <div class="footer-logo"><img src="logo.png" alt="Buchinger, established 1920" width="148" height="24"></div>
         <p>Clinical research on fasting, metabolism, and longevity — from the world's leading medically supervised fasting clinic.</p>
       </div>
       <div class="footer-col">

@@ -37,8 +37,8 @@ export function init(container, api) {
         white-space: nowrap;
       }
       .gng-pill:hover{ transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
-      .gng-pill.primary{ background: var(--accent, #5bc2e7); color:#fff; border-color: rgba(0,0,0,0.05); }
-      .gng-pill.primary:hover{ background:#67c9ea; }
+      .gng-pill.primary{ background: var(--accent, #3150c2); color:#fff; border-color: rgba(0,0,0,0.05); }
+      .gng-pill.primary:hover{ background:#3150c2; }
       .gng-pill.danger{ background:#fff; border-color: rgba(220,53,69,0.25); }
       .gng-pill.danger:hover{ background: rgba(220,53,69,0.06); }
 
@@ -88,7 +88,7 @@ export function init(container, api) {
       .gng-bar{
         height: 100%;
         width: 0%;
-        background: var(--accent, #5bc2e7);
+        background: var(--accent, #3150c2);
         transition: width .12s linear;
       }
 

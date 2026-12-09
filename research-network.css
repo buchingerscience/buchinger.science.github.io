@@ -1,0 +1,147 @@
+/*
+ * Research network ("Follow a question to the evidence")
+ * Moved from sciencepage.html. Every rule is scoped to .rnet so it
+ * does not interfere with style.css. Fonts come from style.css.
+ */
+.rnet{
+  --paper:#fdfaf3;
+  --ink:#000051;
+  --ink-2:#44447a;
+  --signal:#3150c2;
+  --sepia:#8a7254;
+  --rule:#dcdbe5;
+  --mist:#e7e6ee;
+  --serif:var(--display);
+  color:var(--ink);
+}
+.rnet h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.12;color:var(--ink);margin:0 0 14px}
+.rnet h3{font-family:var(--display);font-weight:400;color:var(--ink)}
+.rnet .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:60ch;color:var(--ink-2);margin:0}
+.rnet .btn{display:inline-block;font-family:var(--sans);font-size:15px;padding:11px 16px;border:1px solid var(--ink);background:transparent;text-decoration:none;color:var(--ink);cursor:pointer;transition:background-color .15s}
+.rnet .btn:hover{background:var(--mist)}
+.rnet .btn.solid{background:var(--ink);color:var(--paper)}
+.rnet .btn.solid:hover{background:#1a1a6b}
+.rnet .ex-panel ul{margin-left:0}
+.rnet .ex-reader{color:var(--ink)}
+
+.rnet .ex-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin:40px 0 18px;min-height:40px}
+.rnet .ex-hint{font-family:var(--sans);font-size:14px;color:var(--ink-2);margin:0}
+.rnet .ex-reset{font-family:var(--sans);font-size:14px;padding:9px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.rnet .ex-reset:hover{background:var(--mist)}
+.rnet .ex-reset[hidden]{display:none}
+
+.rnet .ex{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.rnet .ex-heads{position:relative;height:20px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.rnet .ex-heads span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.rnet .ex-map{position:relative;height:clamp(560px,52vw,720px);background:radial-gradient(ellipse at 50% 50%,#f2f0f8 0%,var(--paper) 72%);border-radius:16px}
+.rnet .ex-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rnet .ex-links path{fill:none;stroke:#bab9d0;stroke-width:.8;opacity:.75;transition:stroke .25s,opacity .25s,stroke-width .25s}
+.rnet .ex-links path.on{stroke:var(--ink);stroke-width:1.5;opacity:1}
+.rnet .ex-links path.off{opacity:.1}
+.rnet .ex-links .pulse{fill:var(--signal)}
+.rnet .ex-links .pulse.warm{fill:#c56a2d}
+.rnet .ex-links .pulse.amb{fill:#7d8fd6;fill-opacity:.85}
+
+/* neurons */
+.rnet .ex-node{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:28px;height:28px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;z-index:2}
+.rnet .ex-node .dot{display:block;border-radius:50%;transition:transform .25s,background-color .25s,opacity .3s,box-shadow .3s;transition-delay:var(--d,0ms)}
+.rnet .ex-node.p .dot{width:30px;height:30px;background:var(--ink)}
+.rnet .ex-node.p{width:40px;height:40px}
+.rnet .ex-node.f .dot{width:20px;height:20px;background:#fff;border:2px solid var(--ink)}
+.rnet .ex-node.u .dot{width:12px;height:12px;background:var(--signal)}
+.rnet .ex-node.u.pre .dot{background:var(--paper);border:1.5px dashed var(--signal)}
+.rnet .ex-node.s .dot{width:24px;height:24px;background:#b8996f}
+.rnet .ex-node:hover .dot,.rnet .ex-node:focus-visible .dot{transform:scale(1.25)}
+.rnet .ex-node:focus-visible{outline:none}
+.rnet .ex-node:focus-visible .dot{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--signal)}
+.rnet .ex-node.dim .dot{opacity:.22;transition-delay:0ms}
+.rnet .ex-node.lit .dot{box-shadow:0 0 0 4px #3150c21f}
+.rnet .ex-node.sel .dot{transform:scale(1.3);box-shadow:0 0 0 6px #3150c22e}
+.rnet .ex-node.sel.f .dot{background:var(--ink)}
+.rnet .ex-node.sel.u .dot{background:var(--ink)}
+.rnet .ex-node.sel.s .dot{background:var(--sepia)}
+.rnet .ex-node.sel.p .dot{background:var(--signal)}
+@media (prefers-reduced-motion:no-preference){ .rnet .ex-node.sel .dot{animation:fire 1s ease-out} }
+@keyframes fire{0%{box-shadow:0 0 0 0 #3150c280}70%{box-shadow:0 0 0 16px #3150c200}100%{box-shadow:0 0 0 6px #3150c22e}}
+
+/* labels: hidden until a node is hovered, selected or on the lit path */
+.rnet .ex-node .lab{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--sans);font-size:13px;line-height:1.2;color:var(--ink);background:#fdfaf3f2;padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;transition-delay:var(--d,0ms);box-shadow:0 1px 0 #00005110}
+.rnet .ex-node .lab small{display:block;font-size:11px;color:var(--ink-2)}
+.rnet .ex-node .lab{left:calc(100% - 2px)}
+.rnet .ex-node.p .lab{font-size:14px;font-weight:600}
+.rnet .ex-node.f .lab{font-size:13.5px}
+.rnet .ex-node.u .lab{font-size:12px}
+.rnet .ex-node.lit .lab,.rnet .ex-node.sel .lab,.rnet .ex-node:hover .lab,.rnet .ex-node:focus-visible .lab{opacity:1}
+.rnet .ex-node.sel .lab{background:var(--ink);color:var(--paper)}
+.rnet .ex-node.sel .lab small{color:#c9c9e6}
+.rnet .ex-node:hover,.rnet .ex-node:focus-visible,.rnet .ex-node.sel{z-index:4}
+.rnet .ex-map.busy .ex-node.u.lit .lab{font-size:11.5px;padding:1px 6px}
+
+.rnet .ex-panel{position:sticky;top:20px;background:#fff;border:1px solid #d9d8e4;border-radius:12px;padding:24px 24px 22px;max-height:calc(100vh - 40px);overflow:auto}
+.rnet .ex-kicker{font-family:var(--sans);font-size:13px;color:var(--ink-2);margin:0 0 8px}
+.rnet .ex-panel h3{font-size:24px;line-height:1.22;margin:0 0 14px}
+.rnet .ex-answer{font-size:18px;line-height:1.5;margin:0 0 18px}
+.rnet .ex-block{font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin:0 0 14px}
+.rnet .ex-block b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+.rnet .ex-ev{list-style:none;margin:6px 0 0;padding:0}
+.rnet .ex-ev li{padding:7px 0;border-top:1px solid var(--mist)}
+.rnet .ex-ev li:first-child{border-top:0}
+.rnet .ex-ev button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#c9c8d8;text-underline-offset:3px}
+.rnet .ex-ev button:hover{text-decoration-color:var(--ink)}
+.rnet .ex-ev button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.rnet .ex-ev small{display:block;color:var(--ink-2);font-size:12.5px}
+.rnet .ex-tag{display:inline-block;font-size:11.5px;line-height:1.3;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px;background:var(--mist);color:var(--ink-2)}
+.rnet .ex-tag.pre{background:transparent;border:1px dashed var(--signal);color:var(--signal)}
+.rnet .ex-tag.rct{background:#e3efe8;color:#14532d}
+.rnet .ex-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 8px;margin:4px 0 18px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2)}
+.rnet .ex-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;color:var(--ink)}
+.rnet .ex-steps{margin:0;padding-left:1.3em;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.rnet .ex-steps li{margin-bottom:6px}
+.rnet .ex-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rnet .ex-actions .btn{font-size:15px;padding:11px 16px}
+.rnet .ex-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+.rnet .ex-legend span{display:inline-flex;align-items:center;gap:8px}
+.rnet .ex-legend i{display:inline-block;border-radius:50%}
+.rnet .lg-pr{width:16px;height:16px;background:var(--ink)}
+.rnet .lg-f{width:13px;height:13px;background:#fff;border:2px solid var(--ink)}
+.rnet .lg-u{width:10px;height:10px;background:var(--signal)}
+.rnet .lg-p{width:10px;height:10px;border:1.5px dashed var(--signal)}
+.rnet .lg-s{width:14px;height:14px;background:#b8996f}
+
+.rnet .ex-reader{max-width:720px;width:calc(100% - 32px);max-height:86vh;border:0;border-radius:12px;padding:28px 32px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #00005140}
+.rnet .ex-reader::backdrop{background:#00005159}
+.rnet .ex-reader-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.rnet .ex-reader h3{font-size:30px;line-height:1.15;margin:4px 0 18px}
+.rnet .ex-close{font-family:var(--sans);font-size:14px;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.rnet .ex-reader-body{font-size:17px;line-height:1.55}
+.rnet .ex-reader-body h3{font-size:22px;margin:26px 0 8px}
+.rnet .ex-reader-body p.answer:first-child{font-size:20px}
+.rnet .ex-reader-body ul{padding-left:1.2em;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--ink-2)}
+.rnet .ex-reader-body li{margin-bottom:5px}
+.rnet .ex-reader-body table{font-size:13.5px;margin:12px 0 18px;display:block;overflow-x:auto}
+.rnet .ex-reader-body th,.rnet .ex-reader-body td{padding:7px 10px 7px 0}
+
+@media (max-width:1180px){
+  .rnet .ex{grid-template-columns:minmax(0,1fr)}
+  .rnet .ex-panel{position:static;max-height:none}
+}
+@media (max-width:760px){
+  .rnet .ex-map{height:620px}
+  .rnet .ex-heads{font-size:11px}
+  .rnet .ex-node .lab{font-size:12px;white-space:normal;width:max-content;max-width:150px}
+  .rnet .ex-node.u .lab{font-size:11px;left:auto;right:calc(100% - 2px);text-align:right}
+  .rnet .ex-node.s .lab{left:auto;right:calc(100% - 2px);text-align:right}
+  .rnet .ex-reader{padding:22px 20px}
+}
+
+.rnet .ex-panel.empty{display:grid;place-items:center;min-height:420px;background:#fff}
+.rnet .ex-idle svg{width:180px;height:180px;display:block}
+.rnet .ex-idle .c{fill:var(--signal)}
+.rnet .ex-idle .r{fill:none;stroke:var(--signal);stroke-width:1.2;opacity:0;transform-origin:100px 100px}
+@media (prefers-reduced-motion:no-preference){
+  .rnet .ex-idle .r{animation:ring 3.6s ease-out infinite}
+  .rnet .ex-idle .r2{animation-delay:1.2s}.rnet .ex-idle .r3{animation-delay:2.4s}
+}
+@media (prefers-reduced-motion:reduce){.rnet .ex-idle .r1{opacity:.4;transform:scale(2)}.rnet .ex-idle .r2{opacity:.2;transform:scale(3.4)}}
+@keyframes ring{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+@media (max-width:1180px){.rnet .ex-panel.empty{display:none}}

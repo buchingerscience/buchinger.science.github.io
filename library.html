@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buchinger Science – Research Library</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research-network.css">
 
   <!-- Small, page-local styling for the Explore UI.
        You can move these rules into style.css later if you prefer. -->
@@ -335,10 +336,43 @@
     </div>
   </section>
 
-  <!-- Explore (search + topic filters + sort) -->
+  <!-- Research network (moved from sciencepage.html); styles in research-network.css, data and logic in research-network.js -->
+  <section class="rnet" id="explore" aria-labelledby="rnet-title">
+    <h2 id="rnet-title">Follow a question to the evidence</h2>
+    <p class="lede">Our research works like a network. Each point is a programme, a question, a paper or a study. Hover over a point to see what it is; select it to follow the signal to the evidence.</p>
+    <div class="ex-bar">
+      <p class="ex-hint" id="ex-hint"></p>
+      <button type="button" class="ex-reset" id="ex-reset" hidden>Back to the whole network</button>
+    </div>
+    <div class="ex">
+      <div class="ex-net">
+        <div class="ex-heads" aria-hidden="true"><span style="left:7%">Programmes</span><span style="left:30%">Questions</span><span style="left:55%">Publications</span><span style="left:80%">Studies</span></div>
+        <div class="ex-map idle" id="ex-map" role="group" aria-label="Evidence network">
+          <svg class="ex-links" id="ex-links" aria-hidden="true"></svg>
+          <div id="ex-nodes"></div>
+        </div>
+      </div>
+      <aside class="ex-panel" id="ex-panel" aria-live="polite"></aside>
+    </div>
+    <div class="ex-legend">
+      <span><i class="lg-pr"></i>Signature programme</span>
+      <span><i class="lg-f"></i>Question, answered in a fact sheet</span>
+      <span><i class="lg-u"></i>Peer-reviewed publication</span>
+      <span><i class="lg-p"></i>Preprint, not yet peer-reviewed</span>
+      <span><i class="lg-s"></i>Study or trial</span>
+    </div>
+
+    <dialog class="ex-reader" id="ex-reader" aria-labelledby="ex-reader-title">
+      <div class="ex-reader-head"><p class="ex-kicker" id="ex-reader-num"></p><button type="button" class="ex-close" id="ex-reader-close">Close</button></div>
+      <h3 id="ex-reader-title"></h3>
+      <div class="ex-reader-body" id="ex-reader-body"></div>
+    </dialog>
+  </section>
+
+  <!-- More details for each study (search + topic filters + sort) -->
   <section class="library-wrap" id="research-library">
     <div class="library-head">
-      <h2>Explore</h2>
+      <h2>More details for each study</h2>
       <div class="library-meta" id="resultCount">–</div>
     </div>
 
@@ -397,6 +431,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="research-network.js"></script>
   <script>
     // Active nav state
     document.querySelectorAll("nav a").forEach(a => {
